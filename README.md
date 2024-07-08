@@ -5,12 +5,15 @@ This project houses the native mobile app version of the iSearch Incident Dashbo
 ## Getting Started
 
 Install required packages
-<br>
-```code npm i ```
+```bash
+npm i
+```
 
 Start expo
 <br>
-```code npx expo start ```
+```bash
+npx expo start
+```
 
 Helpful Links
 
@@ -32,7 +35,7 @@ Helpful Links
 ## Things to Consider/Design Principles
 
 * Other people **WILL** be looking at, working with, and expanding upon your code. Try not to make that a painful process.
-* Readability/Maintainability > Fewer Keystrokes. I, and I'd imagine most people looking at this for the first time, would rather see ```code let isLoggedIn: boolean ``` rather than ```code let doStuff```. Now I'm not saying you need to write something like ```code async function ifUserIsLoggedInFetchIncidentInformation(anObjectRepresentingTheStuffToLookFor: Object) : Object```, but use your best judgement. Maybe ask a teammate, "hey do you understand what this snippet is trying to do"?
+* Readability/Maintainability > Fewer Keystrokes. I, and I'd imagine most people looking at this for the first time, would rather see ```let isLoggedIn: boolean``` rather than ```let doStuff```. Now I'm not saying you need to write something like ```async function ifUserIsLoggedInFetchIncidentInformation(anObjectRepresentingTheStuffToLookFor: Object) : Object```, but use your best judgement. Maybe ask a teammate, "hey do you understand what this snippet is trying to do"?
 * Before you write bigger chunks of code, take a few seconds to write a comment detailing what you're trying to do. Document inputs and outputs. For functions, use JS doc strings PLEEEASE. Intellisense on user written functions is quite nice. This will make your development more enjoyable, transitions easier, and all it takes is a few seconds of your time. Hey, you may even save yourself some debugging by forcing yourself to consider what's coming in, and what should go out.
 * Please, please, please, make sure to create branches for your code. When you complete a feature, create a pull request and click a few names to review it. As a reviewer and a reviewee, remember the goal is not to point out all the problems in someone's code, point and laugh, and say wow look how bad you did. No one's perfect. I fully expect and encourage you guys to hold me accountable just as much as we'll hold each other accountable. Provide thoughtful feedback, actually walk through the code yourself with a fine tooth comb, see if there's any room for improvement and make suggestions. That's how we'll ACTUALLY maintain good code quality, and help those who come after us.
 * **TLDR**, try to make your code readable, put comments where helpful, be conscientious with your pr's.
