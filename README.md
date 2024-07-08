@@ -4,6 +4,14 @@ This project houses the native mobile app version of the iSearch Incident Dashbo
 
 ## Getting Started
 
+Install required packages
+<br>
+```code npm i ```
+
+Start expo
+<br>
+```code npx expo start ```
+
 Helpful Links
 
 * Expo
