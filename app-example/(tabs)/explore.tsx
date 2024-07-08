@@ -2,10 +2,10 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { StyleSheet, Image, Platform } from 'react-native';
 
 import { Collapsible } from '@/components/Collapsible';
-import { ExternalLink } from '@/components/ExternalLink';
-import ParallaxScrollView from '@/components/ParallaxScrollView';
-import { ThemedText } from '@/components/ThemedText';
-import { ThemedView } from '@/components/ThemedView';
+import { ExternalLink } from '@/components/Examples/ExternalLink';
+import ParallaxScrollView from '@/components/Examples/ParallaxScrollView';
+import { ThemedText } from '@/components/Examples/ThemedText';
+import { ThemedView } from '@/components/Examples/ThemedView';
 
 export default function TabTwoScreen() {
   return (
