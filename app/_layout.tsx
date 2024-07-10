@@ -1,9 +1,11 @@
-import { Stack } from "expo-router";
+// should include top navbar here. This is root layout for all pages
+
+import { Slot } from "expo-router";
 
 export default function RootLayout() {
   return (
-    <Stack>
-      <Stack.Screen name="index" />
-    </Stack>
+    // <SessionProvider> For future use with authentication
+    <Slot />
+    // </SessionProvider>
   );
 }
