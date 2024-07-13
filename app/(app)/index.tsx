@@ -2,7 +2,7 @@
 
 import { Text, View } from "react-native";
 
-import { useSession } from "@/hooks/auth/auth";
+import { useSession } from "@/components/Auth/SessionProvider";
 
 export default function Index() {
   const { signOut } = useSession();
