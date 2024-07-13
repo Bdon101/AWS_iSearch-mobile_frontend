@@ -38,14 +38,17 @@ export function SessionProvider(props: React.PropsWithChildren) {
       value={{
         login: async (email: string, password: string) => {
           // send login credentials to the server
-          const res: Response = await fetch(`${process.env.EXPO_PUBLIC_API_URL}/auth/login`, {
-            method: "POST",
-            headers: {
-              Accept: 'application/json',
-              'Content-Type': 'application/json',
+          const res: Response = await fetch(
+            `${process.env.EXPO_PUBLIC_API_URL}/auth/login`,
+            {
+              method: "POST",
+              headers: {
+                Accept: "application/json",
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({ email, password }),
             },
-            body: JSON.stringify({ email, password }),
-          }).catch((error) => {
+          ).catch((error) => {
             console.error(error);
             return error;
           });
@@ -60,19 +63,22 @@ export function SessionProvider(props: React.PropsWithChildren) {
           setUser(user);
           setSession(idToken);
         },
-        signUp: async (email: string, password: string, org: string, role: string) => {
-
+        signUp: async (
+          email: string,
+          password: string,
+          org: string,
+          role: string,
+        ) => {
           // send user credentials to server to create an account
           await fetch(`${process.env.EXPO_PUBLIC_API_URL}/auth/signup`, {
             method: "POST",
             headers: {
-              Accept: 'application/json',
-              'Content-Type': 'application/json',
+              Accept: "application/json",
+              "Content-Type": "application/json",
             },
             body: JSON.stringify({ email, password, org, role }),
           })
             .then((res: Response) => {
-
               // if the sign up is successful parse the user information
               res
                 .json()
@@ -92,7 +98,6 @@ export function SessionProvider(props: React.PropsWithChildren) {
             });
         },
         signOut: async () => {
-
           // log out the user on the server and reset the session
           await fetch(`${process.env.EXPO_PUBLIC_API_URL}/auth/logout`, {
             method: "POST",
@@ -108,7 +113,7 @@ export function SessionProvider(props: React.PropsWithChildren) {
         },
         session,
         isLoading,
-        user
+        user,
       }}
     >
       {props.children}

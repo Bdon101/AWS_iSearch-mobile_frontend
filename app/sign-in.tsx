@@ -21,20 +21,18 @@ export default function SignIn() {
     }
   }, [session]);
 
-
   return (
     <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-
       <Text>Email</Text>
       <TextInput
-        style={{ height: 40, borderColor: 'gray', borderWidth: 1 }}
+        style={{ height: 40, borderColor: "gray", borderWidth: 1 }}
         onChangeText={setEmail}
         value={email}
       />
 
       <Text>Password</Text>
       <TextInput
-        style={{ height: 40, borderColor: 'gray', borderWidth: 1 }}
+        style={{ height: 40, borderColor: "gray", borderWidth: 1 }}
         onChangeText={setPassword}
         value={password}
       />
@@ -46,18 +44,19 @@ export default function SignIn() {
         <>
           <Text>Org</Text>
           <TextInput
-            style={{ height: 40, borderColor: 'gray', borderWidth: 1, }}
+            style={{ height: 40, borderColor: "gray", borderWidth: 1 }}
             onChangeText={setOrg}
             value={org}
           />
 
           <Text>Role</Text>
           <TextInput
-            style={{ height: 40, borderColor: 'gray', borderWidth: 1 }}
+            style={{ height: 40, borderColor: "gray", borderWidth: 1 }}
             onChangeText={setRole}
             value={role}
           />
-        </>)}
+        </>
+      )}
 
       {!isSigningUp && (
         <Text
