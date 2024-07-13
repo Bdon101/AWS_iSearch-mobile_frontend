@@ -22,6 +22,7 @@ interface IncidentCardProps {
   incident: Incident;
 }
 
+// IncidentCard component to display individual incident details
 const IncidentCard: React.FC<IncidentCardProps> = ({ incident }) => {
   return (
     <TouchableOpacity style={styles.cardContainer}>
@@ -55,6 +56,7 @@ const IncidentCard: React.FC<IncidentCardProps> = ({ incident }) => {
 // Get the full width of the screen
 const screenWidth = Dimensions.get("window").width;
 
+// Styles for the incident card component
 const styles = StyleSheet.create({
   cardContainer: {
     marginBottom: 16,

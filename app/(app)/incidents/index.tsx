@@ -8,9 +8,10 @@ import {
   TextInput,
   TouchableOpacity,
   ActivityIndicator,
+  Platform,
 } from "react-native";
 import IncidentCard from "../../../components/Incidents/IncidentCard";
-import { useSession } from "@/hooks/auth/auth";
+//import { useSession } from "@/hooks/auth/auth";
 
 // Interface for the Incident data structure
 interface Incident {
@@ -24,16 +25,22 @@ interface Incident {
 
 // Main component/page for displaying the list of incidents
 export default function Index() {
-  const { signOut } = useSession();
+  //const { signOut } = useSession();
   const [query, setQuery] = useState(""); // State for search query
   const [incidents, setIncidents] = useState<Incident[]>([]); // State for incident data
   const [loading, setLoading] = useState(true);
+
+  // Swap the x with your ip address in order to run on andriod sim with local host backend
+  const API_ENDPOINT =
+    Platform.OS === "android"
+      ? "http://xxx.xxx.x.xxx:8000"
+      : "http://localhost:8000";
 
   // Fetch incidents data from the server
   useEffect(() => {
     const fetchIncidents = async () => {
       try {
-        const response = await fetch("http://localhost:8000/incidents");
+        const response = await fetch(`${API_ENDPOINT}/incidents`);
         const data = await response.json();
         if (Array.isArray(data)) {
           setIncidents(data); // Set incident data is response is an array
@@ -89,9 +96,6 @@ export default function Index() {
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.list}
       />
-      <TouchableOpacity style={styles.button} onPress={signOut}>
-        <Text style={styles.buttonText}>Sign Out</Text>
-      </TouchableOpacity>
       <TouchableOpacity
         style={styles.button}
         onPress={() => console.log("Create New Incident")}
