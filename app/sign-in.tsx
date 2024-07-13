@@ -1,15 +1,23 @@
 // This is our landing page. Should be the sign up page
 
 import { router } from "expo-router";
-import { Text, TextInput, View } from "react-native";
+import {
+  Text,
+  TextInput,
+  View,
+  StyleSheet,
+  TouchableOpacity,
+} from "react-native";
 import { useEffect, useState } from "react";
 
 import { useSession } from "@/components/Auth/SessionProvider";
+import Icon from "react-native-vector-icons/Ionicons";
 
 export default function SignIn() {
   const { login, signUp, session } = useSession();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [org, setOrg] = useState("");
   const [role, setRole] = useState("");
   const [isSigningUp, setIsSigningUp] = useState(false);
@@ -21,45 +29,48 @@ export default function SignIn() {
     }
   }, [session]);
 
-  return (
-    <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-      <Text>Email</Text>
-      <TextInput
-        style={{ height: 40, borderColor: "gray", borderWidth: 1 }}
-        onChangeText={setEmail}
-        value={email}
-      />
+  const toggleShowPassword = () => {
+    setShowPassword(!showPassword);
+  };
 
-      <Text>Password</Text>
-      <TextInput
-        style={{ height: 40, borderColor: "gray", borderWidth: 1 }}
-        onChangeText={setPassword}
-        value={password}
-      />
+  return (
+    <View style={styles.page}>
+      <Text style={styles.label}>Email</Text>
+      <TextInput style={styles.input} onChangeText={setEmail} value={email} />
+
+      <Text style={styles.label}>Password</Text>
+      <View style={styles.passwordContainer}>
+        <TextInput
+          style={styles.passwordInput}
+          onChangeText={setPassword}
+          value={password}
+          secureTextEntry={!showPassword}
+        />
+        <TouchableOpacity onPress={toggleShowPassword}>
+          <Icon
+            name={showPassword ? "eye-off" : "eye"}
+            style={styles.icon}
+            size={20}
+          />
+        </TouchableOpacity>
+      </View>
 
       {/* If you're unfamiliar with this syntax, it allows conditional rendering
       based on the value of `isSigningUp`. Here it's used to toggle the extra
       form fields and which button, login or signup, is shown.*/}
       {isSigningUp && (
         <>
-          <Text>Org</Text>
-          <TextInput
-            style={{ height: 40, borderColor: "gray", borderWidth: 1 }}
-            onChangeText={setOrg}
-            value={org}
-          />
+          <Text style={styles.label}>Org</Text>
+          <TextInput style={styles.input} onChangeText={setOrg} value={org} />
 
-          <Text>Role</Text>
-          <TextInput
-            style={{ height: 40, borderColor: "gray", borderWidth: 1 }}
-            onChangeText={setRole}
-            value={role}
-          />
+          <Text style={styles.label}>Role</Text>
+          <TextInput style={styles.input} onChangeText={setRole} value={role} />
         </>
       )}
 
       {!isSigningUp && (
         <Text
+          style={styles.button}
           onPress={() => {
             login(email, password);
           }}
@@ -70,6 +81,7 @@ export default function SignIn() {
 
       {isSigningUp && (
         <Text
+          style={styles.button}
           onPress={() => {
             signUp(email, password, org, role);
           }}
@@ -80,6 +92,7 @@ export default function SignIn() {
 
       {!isSigningUp && (
         <Text
+          style={styles.button}
           onPress={() => {
             setIsSigningUp(true);
           }}
@@ -90,6 +103,7 @@ export default function SignIn() {
 
       {isSigningUp && (
         <Text
+          style={styles.button}
           onPress={() => {
             setIsSigningUp(false);
           }}
@@ -100,3 +114,53 @@ export default function SignIn() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  page: {
+    flex: 1,
+    backgroundColor: "#003021",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  input: {
+    height: "5%",
+    width: "70%",
+    paddingHorizontal: 10,
+    color: "white",
+    borderColor: "gray",
+    borderWidth: 1,
+    borderRadius: 100,
+  },
+  passwordContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    height: "5%",
+    width: "80%",
+    marginLeft: "10%",
+  },
+  passwordInput: {
+    flex: 1,
+    height: "100%",
+    paddingHorizontal: 10,
+    color: "white",
+    borderColor: "gray",
+    borderWidth: 1,
+    borderRadius: 100,
+  },
+  icon: {
+    color: "white",
+    padding: 5,
+    margin: 5,
+  },
+  label: {
+    color: "white",
+    padding: 5,
+    margin: 5,
+  },
+  button: {
+    color: "white",
+    padding: 5,
+    margin: 5,
+  },
+});
