@@ -1,5 +1,11 @@
 import React from "react";
-import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  Dimensions,
+} from "react-native";
 
 // Interface for the Incident data structure
 interface Incident {
@@ -46,10 +52,13 @@ const IncidentCard: React.FC<IncidentCardProps> = ({ incident }) => {
   );
 };
 
+// Get the full width of the screen
+const screenWidth = Dimensions.get("window").width;
+
 const styles = StyleSheet.create({
   cardContainer: {
     marginBottom: 16,
-    alignItems: "center", // Center the card horizontally
+    alignItems: "center",
   },
   card: {
     backgroundColor: "#fff",
@@ -59,7 +68,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 4,
     shadowOffset: { width: 0, height: 2 },
-    width: 300, // Set fixed width for the card
+    width: screenWidth * 0.8, // Set width to 80% of the screen width
   },
   cardBody: {
     padding: 16,
