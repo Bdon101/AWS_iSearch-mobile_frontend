@@ -16,6 +16,10 @@ Start expo
 ```bash
 npx expo start
 ```
+OR
+```bash
+npm run expo start
+```
 
 * In order to run the backend, you will need the required env file. Check the backend channel on discord.
 * In order to connect to your backend from expo, add an env file for the url. Instead of just using http://localhost:<port>, use http://\<your local ip address>:<port>
