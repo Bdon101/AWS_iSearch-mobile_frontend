@@ -1,3 +1,51 @@
 import React, { useState } from "react";
 import { View, Text, TouchableOpacity, StyleSheet, ScrollView, Dimensions, Animated } from "react-native";
 import { Ionicons } from '@expo/vector-icons';
+
+interface DropdownItem {
+    title: string;
+    path: string;
+}
+
+const dropdownGroups = {
+    "Check-in and Briefing": [
+    { title: "General Briefing - Generic Incident (SAR 100)", path: "SAR100" },
+    { title: "General Briefing - Missing Person (SAR 100A)", path: "SAR100A" },
+    { title: "Individual Availability Assignment (SAR 131)", path: "SAR131" },
+    { title: "Agency Check In List (ICS 211A)", path: "ICS211A" },
+    { title: "Check In List (ICS 211B)", path: "ICS211B" },
+  ],
+  Assignment: [
+    { title: "Team Assignment (SAR 104)", path: "SAR104" },
+    { title: "Assignment List (ICS 204)", path: "ICS204" },
+  ],
+  Debriefing: [
+    { title: "Team Debriefing (SAR 110)", path: "SAR110" },
+    { title: "Team Debriefing - Dog Supplement (SAR 111)", path: "SAR111" },
+    { title: "Team Debriefing - Area Search Supplement (SAR 112)", path: "SAR112" },
+    { title: "Team Debriefing - Equestrian Supplement (SAR 113)", path: "SAR113" },
+    { title: "Team Debriefing - Tracking Team Supplement (SAR 115)", path: "SAR115" },
+    { title: "Team Debriefing - Hasty Search Supplement (SAR 116)", path: "SAR116" },
+    { title: "Team Debriefing Supplement (SAR 119)", path: "SAR119" },
+  ],
+  Clues: [
+    { title: "Urban Interview Log (SAR 132)", path: "SAR132" },
+    { title: "Clue Log (SAR 134)", path: "SAR134" },
+    { title: "Clue Report (SAR 135)", path: "SAR135" },
+  ],
+  ICS: [
+    { title: "Assignment List (ICS 204)", path: "ICS204" },
+    { title: "Incident Radio Communications Plan (ICS 205)", path: "ICS205" },
+    { title: "Medical Plan (ICS 206)", path: "ICS206" },
+    { title: "Agency Check In List (ICS 211A)", path: "ICS211A" },
+    { title: "Check In List (ICS 211B)", path: "ICS211B" },
+    { title: "Unit Log (ICS 214)", path: "ICS214" },
+  ],
+  Radio: [
+    { title: "Radio Log (SAR 133)", path: "SAR133" },
+    { title: "Incident Radio Communications Plan (ICS 205)", path: "ICS205" },
+  ],
+  "Missing Person Questionnaire": [
+    { title: "Missing Person Questionnaire", path: "MissingPerson" },
+  ],
+}
