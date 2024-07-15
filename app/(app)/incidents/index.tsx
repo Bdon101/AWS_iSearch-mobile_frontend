@@ -33,7 +33,7 @@ export default function Index() {
   // Swap the x with your ip address in order to run on andriod sim with local host backend
   const API_ENDPOINT =
     Platform.OS === "android"
-      ? "http://xxx.xxx.x.xxx:8000"
+      ? process.env.EXPO_PUBLIC_API_URL
       : "http://localhost:8000";
 
   // Fetch incidents data from the server
