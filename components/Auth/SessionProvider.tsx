@@ -126,12 +126,16 @@ export function SessionProvider(props: React.PropsWithChildren) {
             return error;
           });
 
-          // reset the user and session
-          setUser(null);
-          setSession(null);
+          // if the status is successful, reset the user and session
+          if (res.status >= 200 && res.status < 300) {
+            // reset the user and session
+            setUser(null);
+            setSession(null);
+            return true;
+          }
 
-          // return true if successful
-          return true;
+          // return false on failure
+          return false;
         },
         session,
         isLoading,

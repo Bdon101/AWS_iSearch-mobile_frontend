@@ -3,9 +3,11 @@
 import { Text, View } from "react-native";
 import { useSession } from "@/components/Auth/SessionProvider";
 import { router } from "expo-router";
+import { useToast } from "react-native-toast-notifications";
 
 export default function Index() {
   const { signOut } = useSession();
+  const toast = useToast();
 
   const handleSubmit = async (type: "signOut") => {
     let res: boolean = false;
@@ -14,8 +16,15 @@ export default function Index() {
     }
 
     if (res === true) {
+      toast.show("Success!", {
+        type: "success",
+      });
       // Redirect to the sign-in page
       router.replace("/sign-in");
+    } else {
+      toast.show("Failed!", {
+        type: "danger",
+      });
     }
   };
 
