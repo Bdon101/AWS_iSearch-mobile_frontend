@@ -16,6 +16,15 @@ Start expo
 ```bash
 npx expo start
 ```
+OR
+```bash
+npm run expo start
+```
+
+* In order to run the backend, you will need the required env file. Check the backend channel on discord.
+* In order to connect to your backend from expo, add an env file for the url. Instead of just using http://localhost:<port>, use http://\<your local ip address>:<port>
+* Use the prefix EXPO_PUBLIC_ for your env variables. Now you can use them directly from your frontend code via ```process.env.EXPO_PUBLIC_<varname>``` , i.e. within a fetch url
+* In order to find your ip address: on mac run ```ipconfig getifaddr en0```, on windows run ```ipconfig``` in command prompt and look for public ippv4 address, it should start with 192.168
 
 Helpful Links
 
