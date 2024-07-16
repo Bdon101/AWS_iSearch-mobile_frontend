@@ -55,4 +55,36 @@ const FormHeader: React.FC = () => {
   const [openGroups, setOpenGroups] = useState<{ [key: string]: boolean }>({});
   // Tracks the animation state of the caret icons
   const [rotationAnims] = useState<{ [key: string]: Animated.Value }>({});
+
+  // Toggles visibility of a group
+  const toggleDropdown = (group: string) => {
+    if (!rotationAnims[group]) {
+      rotationAnims[group] = new Animated.Value(0);
+    }
+    
+    setOpenGroups((prevState) => {
+      const isOpen = !prevState[group];
+
+      let toValue = 0;
+      if (isOpen) {
+        toValue = 1;
+      } else {
+        toValue = 0;
+      }
+
+      Animated.timing(rotationAnims[group], {
+        toValue: toValue,
+        duration: 300,
+        useNativeDriver: true,
+      }).start();
+
+      return {
+        ...prevState,
+        [group]: isOpen,
+      };
+    });
+  };
+  
 }
+
+export default FormHeader;
