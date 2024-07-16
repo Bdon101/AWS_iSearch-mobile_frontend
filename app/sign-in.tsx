@@ -8,29 +8,47 @@ import {
   StyleSheet,
   TouchableOpacity,
 } from "react-native";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { useSession } from "@/components/Auth/SessionProvider";
 import Icon from "react-native-vector-icons/Ionicons";
+import { useToast } from "react-native-toast-notifications";
 
 export default function SignIn() {
-  const { login, signUp, session } = useSession();
+  const { login, signUp } = useSession();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [org, setOrg] = useState("");
   const [role, setRole] = useState("");
   const [isSigningUp, setIsSigningUp] = useState(false);
-
-  // If/when the user is signed in, redirect to the home page.
-  useEffect(() => {
-    if (session) {
-      router.push("/");
-    }
-  }, [session]);
+  const toast = useToast();
 
   const toggleShowPassword = () => {
     setShowPassword(!showPassword);
+  };
+
+  const handleSubmit = async (type: "login" | "signup") => {
+    let res: boolean = false;
+    if (type === "login") {
+      res = await login(email, password);
+    } else if (type === "signup") {
+      res = await signUp(email, password, org, role);
+    }
+
+    if (res === true) {
+      toast.show("Success!", {
+        type: "success",
+      });
+
+      // Redirect to the home page
+      router.replace("/");
+
+    } else {
+      toast.show("Failed!", {
+        type: "danger",
+      });
+    }
   };
 
   return (
@@ -72,7 +90,7 @@ export default function SignIn() {
         <Text
           style={styles.button}
           onPress={() => {
-            login(email, password);
+            handleSubmit("login");
           }}
         >
           Log In
@@ -83,7 +101,7 @@ export default function SignIn() {
         <Text
           style={styles.button}
           onPress={() => {
-            signUp(email, password, org, role);
+            handleSubmit("signup");
           }}
         >
           Sign Up

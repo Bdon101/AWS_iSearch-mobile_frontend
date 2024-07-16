@@ -2,16 +2,21 @@ import React from "react";
 import { useStorageState } from "../../hooks/storage/useStorageState";
 
 const AuthContext = React.createContext<{
-  login: (email: string, password: string) => void;
-  signUp: (email: string, password: string, org: string, role: string) => void;
-  signOut: () => void;
+  login: (email: string, password: string) => Promise<boolean>;
+  signUp: (
+    email: string,
+    password: string,
+    org: string,
+    role: string,
+  ) => Promise<boolean>;
+  signOut: () => Promise<boolean>;
   session?: string | null;
   isLoading: boolean;
   user: JSON | null;
 }>({
-  login: () => null,
-  signUp: () => null,
-  signOut: () => null,
+  login: () => Promise.resolve(false),
+  signUp: () => Promise.resolve(false),
+  signOut: () => Promise.resolve(false),
   session: null,
   isLoading: false,
   user: null,
@@ -53,15 +58,23 @@ export function SessionProvider(props: React.PropsWithChildren) {
             return error;
           });
 
-          // if the login is successful parse the user information
+          // attempt to parse the user information
           const { user, idToken } = await res.json().catch((error) => {
             console.error(error);
             return error;
           });
 
           // if the user is successfully parsed, set the user and session
+          if (user && idToken) {
+            setUser(user);
+            setSession(idToken);
+            return true;
+          }
           setUser(user);
           setSession(idToken);
+
+          // return false on failure
+          return false;
         },
         signUp: async (
           email: string,
@@ -70,46 +83,55 @@ export function SessionProvider(props: React.PropsWithChildren) {
           role: string,
         ) => {
           // send user credentials to server to create an account
-          await fetch(`${process.env.EXPO_PUBLIC_API_URL}/auth/signup`, {
-            method: "POST",
-            headers: {
-              Accept: "application/json",
-              "Content-Type": "application/json",
+          const res: Response = await fetch(
+            `${process.env.EXPO_PUBLIC_API_URL}/auth/signup`,
+            {
+              method: "POST",
+              headers: {
+                Accept: "application/json",
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({ email, password, org, role }),
             },
-            body: JSON.stringify({ email, password, org, role }),
-          })
-            .then((res: Response) => {
-              // if the sign up is successful parse the user information
-              res
-                .json()
-                .then(({ user, idToken }) => {
-                  // if the user is successfully parsed, set the user and session
-                  setUser(user);
-                  setSession(idToken);
-                })
-                .catch((error) => {
-                  console.error(error);
-                  return error;
-                });
-            })
-            .catch((error) => {
-              console.error(error);
-              return error;
-            });
+          ).catch((error) => {
+            console.error(error);
+            return error;
+          });
+
+          // attempt to parse the user information
+          const { user, idToken } = await res.json().catch((error) => {
+            console.error(error);
+            return error;
+          });
+
+          // if successful set the user and session token
+          if (user && idToken) {
+            setUser(user);
+            setSession(idToken);
+            return true;
+          }
+
+          // return false on failure
+          return false;
         },
         signOut: async () => {
           // log out the user on the server and reset the session
-          await fetch(`${process.env.EXPO_PUBLIC_API_URL}/auth/logout`, {
-            method: "POST",
-          })
-            .then(() => {
-              setUser(null);
-              setSession(null);
-            })
-            .catch((error) => {
-              console.error(error);
-              return error;
-            });
+          const res: Response = await fetch(
+            `${process.env.EXPO_PUBLIC_API_URL}/auth/logout`,
+            {
+              method: "POST",
+            },
+          ).catch((error) => {
+            console.error(error);
+            return error;
+          });
+
+          // reset the user and session
+          setUser(null);
+          setSession(null);
+
+          // return true if successful
+          return true;
         },
         session,
         isLoading,
