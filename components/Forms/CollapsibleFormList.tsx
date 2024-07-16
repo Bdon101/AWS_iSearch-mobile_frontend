@@ -49,3 +49,10 @@ const dropdownGroups = {
     { title: "Missing Person Questionnaire", path: "MissingPerson" },
   ],
 }
+
+const FormHeader: React.FC = () => {
+  // Tracks the open/close state of each dropdown menu
+  const [openGroups, setOpenGroups] = useState<{ [key: string]: boolean }>({});
+  // Tracks the animation state of the caret icons
+  const [rotationAnims] = useState<{ [key: string]: Animated.Value }>({});
+}
