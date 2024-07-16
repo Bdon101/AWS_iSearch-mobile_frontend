@@ -43,7 +43,6 @@ export default function SignIn() {
 
       // Redirect to the home page
       router.replace("/");
-
     } else {
       toast.show("Failed!", {
         type: "danger",
