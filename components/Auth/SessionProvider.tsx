@@ -2,21 +2,22 @@ import React from "react";
 import { useStorageState } from "../../hooks/storage/useStorageState";
 
 const AuthContext = React.createContext<{
-  login: (email: string, password: string) => Promise<boolean>;
+  login: (email: string, password: string) => Promise<string>;
   signUp: (
+    name: string,
     email: string,
     password: string,
     org: string,
     role: string,
-  ) => Promise<boolean>;
-  signOut: () => Promise<boolean>;
+  ) => Promise<string>;
+  signOut: () => Promise<string>;
   session?: string | null;
   isLoading: boolean;
   user: JSON | null;
 }>({
-  login: () => Promise.resolve(false),
-  signUp: () => Promise.resolve(false),
-  signOut: () => Promise.resolve(false),
+  login: () => Promise.resolve(""),
+  signUp: () => Promise.resolve(""),
+  signOut: () => Promise.resolve(""),
   session: null,
   isLoading: false,
   user: null,
@@ -64,19 +65,25 @@ export function SessionProvider(props: React.PropsWithChildren) {
             return error;
           });
 
+          // if the user doesn't exist in firebase, return an error message
+          if (res.status === 401) {
+            return "Invalid credentials!";
+          }
+
           // if the user is successfully parsed, set the user and session
           if (user && idToken) {
             setUser(user);
             setSession(idToken);
-            return true;
+            return "Success!";
           }
           setUser(user);
           setSession(idToken);
 
-          // return false on failure
-          return false;
+          // return false message on failure
+          return "Failed outside of error";
         },
         signUp: async (
+          name: string,
           email: string,
           password: string,
           org: string,
@@ -91,28 +98,50 @@ export function SessionProvider(props: React.PropsWithChildren) {
                 Accept: "application/json",
                 "Content-Type": "application/json",
               },
-              body: JSON.stringify({ email, password, org, role }),
+              body: JSON.stringify({ name, email, password, org, role }),
             },
           ).catch((error) => {
             console.error(error);
             return error;
           });
 
-          // attempt to parse the user information
-          const { user, idToken } = await res.json().catch((error) => {
+          const json = await res.json().catch((error) => {
             console.error(error);
             return error;
           });
+
+          // if server sends a 400 error code, return the appropriate error message
+          // see mobile-backend routes/auth.ts for more information
+          if (res.status === 400) {
+            switch (json.error) {
+              case "missing-fields":
+                return "Please fill in all fields!";
+              case "email-exists":
+                return "User with that email already exists!";
+              case "invalid-email":
+                return "Invalid email!";
+              case "weak-password":
+                return "Password is too weak!";
+            }
+          }
+
+          // if the server sends an unexpected error, return an error message
+          if (res.status !== 201) {
+            return "Server error, please try again!";
+          }
+
+          // Destructure the user information
+          const { user, idToken } = json;
 
           // if successful set the user and session token
           if (user && idToken) {
             setUser(user);
             setSession(idToken);
-            return true;
+            return "Success!";
           }
 
-          // return false on failure
-          return false;
+          // return false message on failure
+          return "Failed outside of error";
         },
         signOut: async () => {
           // log out the user on the server and reset the session
@@ -127,15 +156,15 @@ export function SessionProvider(props: React.PropsWithChildren) {
           });
 
           // if the status is successful, reset the user and session
-          if (res.status >= 200 && res.status < 300) {
+          if (res.status >= 200 /*&& res.status < 300*/) {
             // reset the user and session
             setUser(null);
             setSession(null);
-            return true;
+            return "Success!";
           }
 
-          // return false on failure
-          return false;
+          // return false message on failure
+          return "No User to log out!";
         },
         session,
         isLoading,
