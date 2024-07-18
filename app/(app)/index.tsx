@@ -10,19 +10,20 @@ export default function Index() {
   const toast = useToast();
 
   const handleSubmit = async (type: "signOut") => {
-    let res: boolean = false;
+    let res: string = "Failed";
     if (type === "signOut") {
       res = await signOut();
     }
 
-    if (res === true) {
-      toast.show("Success!", {
+    if (res === "Success!") {
+      toast.show(res, {
         type: "success",
       });
+
       // Redirect to the sign-in page
       router.replace("/sign-in");
     } else {
-      toast.show("Failed!", {
+      toast.show(res, {
         type: "danger",
       });
     }
@@ -32,7 +33,7 @@ export default function Index() {
     <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
       <Text
         onPress={() => {
-          // The `app/(app)/_layout.tsx` will redirect to the sign-in screen.
+          // The `app/(app)/_layout.tsx` will redirect to the sign-in screen automatically.
           handleSubmit("signOut");
         }}
       >
