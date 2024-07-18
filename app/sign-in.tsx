@@ -6,7 +6,8 @@ import {
   TextInput,
   View,
   StyleSheet,
-  TouchableOpacity,
+  Pressable,
+  ScrollView,
 } from "react-native";
 import { useState } from "react";
 
@@ -16,6 +17,7 @@ import { useToast } from "react-native-toast-notifications";
 
 export default function SignIn() {
   const { login, signUp } = useSession();
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -29,22 +31,50 @@ export default function SignIn() {
   };
 
   const handleSubmit = async (type: "login" | "signup") => {
-    let res: boolean = false;
-    if (type === "login") {
-      res = await login(email, password);
-    } else if (type === "signup") {
-      res = await signUp(email, password, org, role);
+    let res: string = "Failed!";
+
+    // validate common form inputs
+    if (!email || !password) {
+      toast.show("Please fill in email and password!", {
+        type: "danger",
+      });
+
+      return;
     }
 
-    if (res === true) {
-      toast.show("Success!", {
+    if (type === "login") {
+      // if inputs are valid, send request to server
+      res = await login(email, password);
+    } else if (type === "signup") {
+      // validate signUp specific form inputs
+      if (!name || !org || !role) {
+        toast.show("Please fill in all fields!", {
+          type: "danger",
+        });
+        return;
+      }
+
+      // validate password length
+      if (password.length < 6) {
+        toast.show("Password must be at least 6 characters!", {
+          type: "danger",
+        });
+        return;
+      }
+
+      // if inputs are valid, send request to server
+      res = await signUp(name, email, password, org, role);
+    }
+
+    if (res === "Success!") {
+      toast.show(res, {
         type: "success",
       });
 
       // Redirect to the home page
       router.replace("/");
     } else {
-      toast.show("Failed!", {
+      toast.show(res, {
         type: "danger",
       });
     }
@@ -52,82 +82,116 @@ export default function SignIn() {
 
   return (
     <View style={styles.page}>
-      <Text style={styles.label}>Email</Text>
-      <TextInput style={styles.input} onChangeText={setEmail} value={email} />
+      <ScrollView contentContainerStyle={styles.scroll}>
+        {/* If you're unfamiliar with this syntax, it allows conditional rendering
+        based on the value of `isSigningUp`. Here it's used to toggle the extra
+        form fields and which button, login or signup, is shown.*/}
 
-      <Text style={styles.label}>Password</Text>
-      <View style={styles.passwordContainer}>
-        <TextInput
-          style={styles.passwordInput}
-          onChangeText={setPassword}
-          value={password}
-          secureTextEntry={!showPassword}
-        />
-        <TouchableOpacity onPress={toggleShowPassword}>
-          <Icon
-            name={showPassword ? "eye-off" : "eye"}
-            style={styles.icon}
-            size={20}
+        {isSigningUp && (
+          <>
+            <Text style={styles.label}>Full Name</Text>
+            <TextInput
+              style={styles.input}
+              onChangeText={setName}
+              value={name}
+            />
+          </>
+        )}
+
+        <Text style={styles.label}>Email</Text>
+        <TextInput style={styles.input} onChangeText={setEmail} value={email} />
+
+        <Text style={styles.label}>Password</Text>
+        <View style={styles.passwordContainer}>
+          <TextInput
+            style={styles.passwordInput}
+            onChangeText={setPassword}
+            value={password}
+            secureTextEntry={!showPassword}
           />
-        </TouchableOpacity>
-      </View>
+          <Pressable style={styles.iconContainer} onPress={toggleShowPassword}>
+            <Icon
+              name={showPassword ? "eye" : "eye-off"}
+              style={{ color: "white" }}
+              size={20}
+            />
+          </Pressable>
+        </View>
 
-      {/* If you're unfamiliar with this syntax, it allows conditional rendering
-      based on the value of `isSigningUp`. Here it's used to toggle the extra
-      form fields and which button, login or signup, is shown.*/}
-      {isSigningUp && (
-        <>
-          <Text style={styles.label}>Org</Text>
-          <TextInput style={styles.input} onChangeText={setOrg} value={org} />
+        {isSigningUp && (
+          <>
+            <Text
+              style={{
+                marginTop: 8,
+                color: "red",
+                opacity: password.length < 6 ? 100 : 0,
+              }}
+            >
+              * Password must be at least 6 characters
+            </Text>
 
-          <Text style={styles.label}>Role</Text>
-          <TextInput style={styles.input} onChangeText={setRole} value={role} />
-        </>
-      )}
+            <>
+              <Text style={styles.label}>Org</Text>
+              <TextInput
+                style={styles.input}
+                onChangeText={setOrg}
+                value={org}
+              />
 
-      {!isSigningUp && (
-        <Text
-          style={styles.button}
-          onPress={() => {
-            handleSubmit("login");
-          }}
-        >
-          Log In
-        </Text>
-      )}
+              <Text style={styles.label}>Role</Text>
+              <TextInput
+                style={styles.input}
+                onChangeText={setRole}
+                value={role}
+              />
+            </>
+          </>
+        )}
 
-      {isSigningUp && (
-        <Text
-          style={styles.button}
-          onPress={() => {
-            handleSubmit("signup");
-          }}
-        >
-          Sign Up
-        </Text>
-      )}
+        {!isSigningUp && (
+          <Text
+            style={styles.button}
+            onPress={() => {
+              handleSubmit("login");
+            }}
+          >
+            Log In
+          </Text>
+        )}
 
-      {!isSigningUp && (
-        <Text
-          style={styles.button}
-          onPress={() => {
-            setIsSigningUp(true);
-          }}
-        >
-          Don't have an account? Sign Up
-        </Text>
-      )}
+        {isSigningUp && (
+          <Text
+            style={styles.button}
+            onPress={() => {
+              handleSubmit("signup");
+            }}
+          >
+            Sign Up
+          </Text>
+        )}
 
-      {isSigningUp && (
-        <Text
-          style={styles.button}
-          onPress={() => {
-            setIsSigningUp(false);
-          }}
-        >
-          Already have an account? Log In
-        </Text>
-      )}
+        {!isSigningUp && (
+          <Text
+            style={styles.label}
+            onPress={() => {
+              setIsSigningUp(true);
+            }}
+          >
+            Don't have an account? <Text style={styles.button}>Sign Up</Text>
+          </Text>
+        )}
+
+        {isSigningUp && (
+          <Text
+            style={styles.label}
+            onPress={() => {
+              setIsSigningUp(false);
+            }}
+          >
+            Already have an account? <Text style={styles.button}>Log In</Text>
+          </Text>
+        )}
+      </ScrollView>
     </View>
   );
 }
@@ -135,12 +199,16 @@ export default function SignIn() {
 const styles = StyleSheet.create({
   page: {
     flex: 1,
-    backgroundColor: "#003021",
+    backgroundColor: "#003428",
+  },
+  scroll: {
+    flexGrow: 1,
     alignItems: "center",
     justifyContent: "center",
   },
   input: {
     height: "5%",
+    minHeight: 50,
     width: "70%",
     paddingHorizontal: 10,
     color: "white",
@@ -150,23 +218,30 @@ const styles = StyleSheet.create({
   },
   passwordContainer: {
     flexDirection: "row",
+    flexWrap: "wrap",
     alignItems: "center",
     justifyContent: "center",
     height: "5%",
+    minHeight: 50,
     width: "80%",
     marginLeft: "10%",
   },
   passwordInput: {
     flex: 1,
     height: "100%",
+    width: "90%",
     paddingHorizontal: 10,
     color: "white",
     borderColor: "gray",
     borderWidth: 1,
     borderRadius: 100,
   },
-  icon: {
-    color: "white",
+  iconContainer: {
+    width: "10%",
+    justifyContent: "center",
+    alignItems: "center",
+    minWidth: 30,
+    minHeight: 30,
     padding: 5,
     margin: 5,
   },
@@ -176,7 +251,7 @@ const styles = StyleSheet.create({
     margin: 5,
   },
   button: {
-    color: "white",
+    color: "#D2B48C",
     padding: 5,
     margin: 5,
   },
