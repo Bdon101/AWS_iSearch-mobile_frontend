@@ -4,7 +4,7 @@ import { Slot } from "expo-router";
 import { SessionProvider } from "@/components/Auth/SessionProvider";
 import { ToastProvider } from "react-native-toast-notifications";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { View, Text, TouchableOpacity } from "react-native";
+import { View, Text, Pressable } from "react-native";
 
 export default function RootLayout() {
   return (
@@ -36,7 +36,7 @@ export default function RootLayout() {
               <Text style={{ color: "#a3a3a3", marginRight: 16 }}>
                 {toast.message}
               </Text>
-              <TouchableOpacity
+              <Pressable
                 onPress={() => toast.onHide()}
                 style={{
                   marginLeft: "auto",
@@ -57,7 +57,7 @@ export default function RootLayout() {
                 >
                   x
                 </Text>
-              </TouchableOpacity>
+              </Pressable>
             </View>
           ),
         }}
