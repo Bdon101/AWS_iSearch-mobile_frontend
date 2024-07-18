@@ -122,4 +122,14 @@ const FormHeader: React.FC = () => {
   );
 }
 
+const screenWidth = Dimensions.get('window').width;
+const screenHeight = Dimensions.get('window').height;
+
+const styles = StyleSheet.create({
+  container: {
+    width: screenWidth,
+    flex: 1,
+  },
+});
+
 export default FormHeader;
