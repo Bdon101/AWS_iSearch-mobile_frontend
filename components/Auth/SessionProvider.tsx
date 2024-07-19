@@ -59,16 +59,29 @@ export function SessionProvider(props: React.PropsWithChildren) {
             return error;
           });
 
-          // attempt to parse the user information
-          const { user, idToken } = await res.json().catch((error) => {
+          // parse the response json sent from server
+          const json = await res.json().catch((error) => {
             console.error(error);
             return error;
           });
+
+          // if the user didn't enter an email or password, return an error message
+          if (res.status === 400) {
+            switch (json.error) {
+              case "missing-email":
+                return "Please enter an email!";
+              case "missing-password":
+                return "Please enter a password!";
+            }
+          }
 
           // if the user doesn't exist in firebase, return an error message
           if (res.status === 401) {
             return "Invalid credentials!";
           }
+
+          // attempt to parse the user information
+          const { user, idToken } = json;
 
           // if the user is successfully parsed, set the user and session
           if (user && idToken) {
@@ -79,8 +92,8 @@ export function SessionProvider(props: React.PropsWithChildren) {
           setUser(user);
           setSession(idToken);
 
-          // return false message on failure
-          return "Failed outside of error";
+          // return unexpected error message if there's wacky behavior
+          return "Unexpected error, please try again!";
         },
         signUp: async (
           name: string,
@@ -105,6 +118,7 @@ export function SessionProvider(props: React.PropsWithChildren) {
             return error;
           });
 
+          // parse response json sent from server
           const json = await res.json().catch((error) => {
             console.error(error);
             return error;
@@ -114,8 +128,16 @@ export function SessionProvider(props: React.PropsWithChildren) {
           // see mobile-backend routes/auth.ts for more information
           if (res.status === 400) {
             switch (json.error) {
-              case "missing-fields":
-                return "Please fill in all fields!";
+              case "missing-name":
+                return "Please enter a name!";
+              case "missing-email":
+                return "Please enter an email!";
+              case "missing-password":
+                return "Please enter a password!";
+              case "missing-org":
+                return "Please enter an organization!";
+              case "missing-role":
+                return "Please enter a role!";
               case "email-exists":
                 return "User with that email already exists!";
               case "invalid-email":
@@ -140,8 +162,8 @@ export function SessionProvider(props: React.PropsWithChildren) {
             return "Success!";
           }
 
-          // return false message on failure
-          return "Failed outside of error";
+          // return unexpected error message if there's wacky behavior
+          return "Unexpected error, please try again!";
         },
         signOut: async () => {
           // log out the user on the server and reset the session
