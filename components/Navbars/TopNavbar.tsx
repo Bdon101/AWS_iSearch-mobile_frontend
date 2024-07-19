@@ -1,19 +1,30 @@
-import {View, Text, Button, SafeAreaView, StyleProp, TextStyle} from 'react-native';
+import {
+	View, 
+	TouchableOpacity,
+	Text, 
+	Button, 
+	StyleSheet
+} from 'react-native';
 
-import SignIn from "../../app/sign-in";
-import Index from "../../app/(app)/incidents/index"
+import { 
+	AllFormsNav,
+	CheckinBriefingNav,
+	AssignmentNav,
+	DebriefingNav,
+	CluesNav,
+	ICSNav,
+	RadioNav,
+	MissingPersonQuestionnaireNav
+} from './FormsNav';
 
-import { DrawerNavigationState, ParamListBase, useNavigation } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createDrawerNavigator, 
-			DrawerContent, 
 			DrawerContentScrollView, 
 			DrawerToggleButton,
-			DrawerItem,
-			DrawerItemList } from '@react-navigation/drawer';
-import { PropsWithoutRef } from 'react';
-import { DrawerDescriptorMap, DrawerNavigationHelpers } from '@react-navigation/drawer/lib/typescript/src/types';
-import { TouchableOpacity } from 'react-native-gesture-handler';
+			DrawerItem } from '@react-navigation/drawer';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+
+import { useNavigation } from '@react-navigation/native';
+import { DrawerNavigationHelpers } from '@react-navigation/drawer/lib/typescript/src/types';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -69,68 +80,105 @@ function TestDashboard() {
 
 type CustomeDrawerContentProps = {
 	navigation: DrawerNavigationHelpers;
-  };
+};
 
+// the contents of the drawer navigator
 function CustomDrawerContent(props: CustomeDrawerContentProps) {
 	return (
-		<View style={{flex: 1, backgroundColor: styles.CPGreen}}>
+		<View style={{flex: 1, backgroundColor: custColors.standardGreen}}>
 			<DrawerContentScrollView >
+				{/* 
+					TODO:
+					display the name of the opened incident, 
+					onPress => return to incident dashboard 
+				*/}
 				<Text 
-					style={styles.drawerName as TextStyle}
+					style={styles.drawerName}
 					onPress={() => props.navigation.toggleDrawer()}>
 					[Incident Name]
 				</Text>
+
+				{/*  
+					each item redirects to a nav page of the specified forms
+				*/}
 				<DrawerItem 
 					label={'All Forms'} 
-					labelStyle={{color: 'white'}}
-					onPress={() => props.navigation.navigate("Incidents" as never)} 
+					labelStyle={styles.drawerLable}
+					onPress={() => props.navigation.navigate("AllFormsNav" as never)} 
 				/>
 				<DrawerItem 
 					label={'Check-in and Briefing'} 
-					labelStyle={{color: 'white'}}
-					onPress={() => null} 
+					labelStyle={styles.drawerLable}
+					onPress={() => props.navigation.navigate("CheckinBriefingNav" as never)} 
 				/>
 				<DrawerItem 
 					label={'Assignment'} 
-					labelStyle={{color: 'white'}}
-					onPress={() => null} 
+					labelStyle={styles.drawerLable}
+					onPress={() => props.navigation.navigate("AssignmentNav" as never)} 
 				/>
-				
+				<DrawerItem 
+					label={'Debriefing'} 
+					labelStyle={styles.drawerLable}
+					onPress={() => props.navigation.navigate("DebriefingNav" as never)} 
+				/>
+				<DrawerItem 
+					label={'Clues'} 
+					labelStyle={styles.drawerLable}
+					onPress={() => props.navigation.navigate("CluesNav" as never)} 
+				/>
+				<DrawerItem 
+					label={'ICS'} 
+					labelStyle={styles.drawerLable}
+					onPress={() => props.navigation.navigate("ICSNav" as never)} 
+				/>
+				<DrawerItem 
+					label={'Radio'} 
+					labelStyle={styles.drawerLable}
+					onPress={() => props.navigation.navigate("RadioNav" as never)} 
+				/>
+				<DrawerItem 
+					label={'Missing Person Questionare'} 
+					labelStyle={styles.drawerLable}
+					onPress={() => props.navigation.navigate("MissingPersonQuestionnaireNav" as never)} 
+				/>
 			</DrawerContentScrollView>
-			<DrawerItem 
-				label={'sign out'}
-				labelStyle={{color: 'white'}} 
-				onPress={() => console.log("signing out...")}
-				style={{paddingTop: 20}}
-			/>
+
+			{/* TODO: sign out button */}
+			<TouchableOpacity 
+				style={styles.signOutButton}
+				onPress={ () => console.log("signing out...") }
+			>
+				<Text style={styles.drawerLable}>
+					sign out
+				</Text>
+			</TouchableOpacity>
 		</View>
 	)
 }
 
+// nav bar across the top of each page
 const TopNavBar = () => {
 	const navigation = useNavigation();
 
 	return (
 		<Drawer.Navigator
 			screenOptions={{
-				headerStyle: {backgroundColor: styles.CPGreen},
+				headerStyle: {backgroundColor: custColors.standardGreen},
 				headerTitleStyle: {display: 'none'},
 				drawerPosition: 'right',
-				drawerContentStyle: {backgroundColor: styles.CPGreen},
-				drawerLabelStyle: {color: 'white'},
-				drawerActiveBackgroundColor: styles.CPGreen,
 
 				// the left button of the header always redirects to the incidents home page
 				headerLeft: () => (
 					<Button 
 						title='IntelliSAR' color='white' 
-						onPress={() => (
-							navigation.navigate("Incidents" as never))}/>
+						onPress={() => (navigation.navigate("Incidents" as never))}
+					/>
 				),
 				headerRight: () => <DrawerToggleButton tintColor='white'/>,
 			}}
-			drawerContent={ (props) => <CustomDrawerContent {...props} /> }
+			drawerContent={(props) => <CustomDrawerContent {...props} />}
 		>
+			{/* navigation screens, need to be changed */}
 			<Stack.Screen 
 				name="Root"
 				component={TestSignIn}
@@ -148,23 +196,73 @@ const TopNavBar = () => {
 			<Stack.Screen
 				name="Dashboard"
 				component={TestDashboard}
-				options={{
-					// drawerItemStyle: {display: 'none'}
-				}}
 			/>
+			<Stack.Screen
+				name="AllFormsNav"
+				component={AllFormsNav}
+			/>
+			<Stack.Screen
+				name="CheckinBriefingNav"
+				component={CheckinBriefingNav}
+			/>
+			<Stack.Screen
+				name="AssignmentNav"
+				component={AssignmentNav}
+			/>
+			<Stack.Screen
+				name="DebriefingNav"
+				component={DebriefingNav}
+			/>
+			<Stack.Screen
+				name="CluesNav"
+				component={CluesNav}
+			/>
+			<Stack.Screen
+				name="ICSNav"
+				component={ICSNav}
+			/>
+			<Stack.Screen
+				name="RadioNav"
+				component={RadioNav}
+			/>
+			<Stack.Screen
+				name="MissingPersonQuestionnaireNav"
+				component={MissingPersonQuestionnaireNav}
+			/>
+			
 		</Drawer.Navigator>
 	)
 }
 
-const styles = {
-	CPGreen: '#00563A',
+const custColors = {
+	standardGreen: '#00563A',
+	darkTintGreen: '#00462A',
+	lightTintGreen: '#10664A'
+}
+
+const styles = StyleSheet.create({
+	drawerLable:  {
+		color: 'white'
+	},
 	drawerName: {
 		color: 'white',
 		fontSize: 20,
 		fontWeight: 'bold',
 		alignSelf: 'center',
 		padding: 20
+	},
+	signOutButton: {
+		backgroundColor: custColors.darkTintGreen,
+		height: 60,
+		justifyContent: 'center',
+		alignItems: 'center',
+		borderTopLeftRadius: 40,
+		borderTopRightRadius: 40,
+		position: 'absolute',
+		left: 0,
+		right: 0,
+		bottom: 0,
 	}
-}
+})
 
 export default TopNavBar;
