@@ -130,6 +130,17 @@ const styles = StyleSheet.create({
     width: screenWidth,
     flex: 1,
   },
+  navbar: {
+    backgroundColor: "#00563A",
+    height: screenHeight,
+    padding: 10,
+  },
+  navbarBrand: {
+    color: "white",
+    fontSize: 20,
+    marginBottom: 20,
+    marginTop: 15,
+  },
 });
 
 export default FormHeader;
