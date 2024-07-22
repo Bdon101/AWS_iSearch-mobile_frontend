@@ -35,6 +35,19 @@ export function useSession() {
   return value;
 }
 
+export function addAuthHeader(
+  otherHeaders = {},
+  session: string | null | undefined,
+) {
+  if (!session) {
+    return otherHeaders;
+  }
+  return {
+    ...otherHeaders,
+    Authorization: `Bearer ${session}`,
+  };
+}
+
 export function SessionProvider(props: React.PropsWithChildren) {
   const [[isLoading, session], setSession] = useStorageState("session");
   const [user, setUser] = React.useState(null);

@@ -11,6 +11,10 @@ import {
   Platform,
 } from "react-native";
 import IncidentCard from "../../../components/Incidents/IncidentCard";
+import {
+  useSession,
+  addAuthHeader,
+} from "../../../components/Auth/SessionProvider";
 //import { useSession } from "@/hooks/auth/auth";
 
 // Interface for the Incident data structure
@@ -29,6 +33,7 @@ export default function Index() {
   const [query, setQuery] = useState(""); // State for search query
   const [incidents, setIncidents] = useState<Incident[]>([]); // State for incident data
   const [loading, setLoading] = useState(true);
+  const { session } = useSession();
 
   // Swap the x with your ip address in order to run on andriod sim with local host backend
   const API_ENDPOINT =
@@ -40,7 +45,15 @@ export default function Index() {
   useEffect(() => {
     const fetchIncidents = async () => {
       try {
-        const response = await fetch(`${API_ENDPOINT}/incidents`);
+        const response = await fetch(`${API_ENDPOINT}/incidents`, {
+          method: "GET",
+          headers: addAuthHeader(
+            {
+              "Content-Type": "application/json",
+            },
+            session,
+          ),
+        });
         const data = await response.json();
         if (Array.isArray(data)) {
           setIncidents(data); // Set incident data is response is an array
