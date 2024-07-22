@@ -20,13 +20,13 @@ const CustomButton = ({description, buttonFunction, children}: ButtonProps) => {
 
 export default function FormTypeNavBar({}){
     const AllSubmittedFormsBttn = () => {
-        //switch route
+        router.replace("/incidents/[incidentId]/(tabs)/allSubmittedForms");
     }
     const UserSubmittedFormsBttn = () => {
-        //switch route
+        router.replace("/incidents/[incidentId]/(tabs)/mySavedForms");
     }
     const MySavedForms = () => {
-        //switch route
+        router.replace("/incidents/[incidentId]/(tabs)/mySubmittedForms");
     }
 
     
@@ -55,22 +55,29 @@ export default function FormTypeNavBar({}){
 
 const styles = StyleSheet.create({
     buttonContainer: {    
+        height: "9.2%",
         width: 'auto',
         alignItems: 'center',
         justifyContent: 'center',
         flexDirection: 'row',
+        backgroundColor: '#B3B2B2',
     },
     button: {
-        width: '33.3%'
+        justifyContent: 'center',
+        alignItems: 'center',
+        width: '33.3%',
     },
     divider: {
         width: '.5%',
-        height: '50%',
-        marginTop:'25%',
-        marginBottom: '25%'
+        height: '70%',
+        marginTop:'15%',
+        marginBottom: '15%',
+        backgroundColor: '#000'
     },
     textStyle: {
         textAlign: 'center',
+        paddingLeft: '5%',
+        paddingRight: '5%',
     },
 
 });
