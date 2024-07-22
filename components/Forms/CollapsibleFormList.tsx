@@ -86,34 +86,34 @@ const FormHeader: React.FC = () => {
   };
   
   return (
-    <ScrollView>
-      <View>
-        <Text>IntelliSAR</Text>
+    <ScrollView style={styles.container}>
+      <View style={styles.navbar}>
+        <Text style={styles.navbarBrand}>IntelliSAR</Text>
         <View>
-        {Object.keys(dropdownGroups).map((group, index) => (
-          <View key={index}>
-            {/* Render a TouchableOpacity for each dropdown menu to provide visual
-            feedback and to toggle the dropdown menu */}
-            <TouchableOpacity onPress={() => toggleDropdown(group)}>
-              {/* Rotate the caret symbol if a dropdown menu was toggled */}
-              <Animated.View style={{ transform: [{ rotate: rotationAnims[group]?.interpolate({
-                inputRange: [0, 1],
-                outputRange: ['0deg', '90deg'],
-              }) || '0deg' }] }}>
-                <Ionicons name="caret-forward" size={20} color="white" />
+          {Object.keys(dropdownGroups).map((group, index) => (
+            <View key={index} style={styles.dropdownContainer}>
+              {/* Render a TouchableOpacity for each dropdown menu to provide visual
+              feedback and to toggle the dropdown menu */}
+              <TouchableOpacity onPress={() => toggleDropdown(group)} style={styles.dropdownTitleContainer}>
+                {/* Rotate the caret symbol if a dropdown menu was toggled */}
+                <Animated.View style={{ transform: [{ rotate: rotationAnims[group]?.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: ['0deg', '90deg'],
+                }) || '0deg' }] }}>
+                  <Ionicons name="caret-forward" size={20} color="white" />
               </Animated.View>
-              <Text>{group}</Text>
+              <Text style={styles.dropdownTitle}>{group}</Text>
             </TouchableOpacity>
             {/* If a dropdown menu was toggled, render its dropdown items */}
             {openGroups[group] && (
-                <View>
-                  {dropdownGroups[group].map((item, idx) => (
-                    <Text key={idx}>
-                      {item.title}
-                    </Text>
-                  ))}
-                </View>
-              )}
+              <View style={styles.dropdownItems}>
+                {dropdownGroups[group].map((item, idx) => (
+                  <Text key={idx} style={styles.dropdownItem}>
+                    {item.title}
+                  </Text>
+                ))}
+              </View>
+            )}
           </View>
         ))}
         </View>
