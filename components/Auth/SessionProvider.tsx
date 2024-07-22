@@ -66,18 +66,23 @@ export function SessionProvider(props: React.PropsWithChildren) {
           });
 
           // if the user didn't enter an email or password, return an error message
-          if (res.status === 400) {
+          if (res.status !== 200) {
             switch (json.error) {
               case "missing-email":
                 return "Please enter an email!";
               case "missing-password":
                 return "Please enter a password!";
+              case "user-not-found":
+                return "User with that email doesn't exist!";
+              case "wrong-password":
+                return "Incorrect password!";
+              case "network-request-failed":
+                return "Network request failed!";
+              case "internal-error":
+                return "Internal error!";
+              default:
+                return `Error: ${json.error}`;
             }
-          }
-
-          // if the user doesn't exist in firebase, return an error message
-          if (res.status === 401) {
-            return "Invalid credentials!";
           }
 
           // attempt to parse the user information
@@ -124,9 +129,9 @@ export function SessionProvider(props: React.PropsWithChildren) {
             return error;
           });
 
-          // if server sends a 400 error code, return the appropriate error message
+          // if server sends an error code, return the appropriate error message
           // see mobile-backend routes/auth.ts for more information
-          if (res.status === 400) {
+          if (res.status !== 201) {
             switch (json.error) {
               case "missing-name":
                 return "Please enter a name!";
@@ -144,12 +149,9 @@ export function SessionProvider(props: React.PropsWithChildren) {
                 return "Invalid email!";
               case "weak-password":
                 return "Password is too weak!";
+              default:
+                return `Error: ${json.error}`;
             }
-          }
-
-          // if the server sends an unexpected error, return an error message
-          if (res.status !== 201) {
-            return "Server error, please try again!";
           }
 
           // Destructure the user information
@@ -177,16 +179,31 @@ export function SessionProvider(props: React.PropsWithChildren) {
             return error;
           });
 
-          // if the status is successful, reset the user and session
-          if (res.status >= 200 /*&& res.status < 300*/) {
-            // reset the user and session
-            setUser(null);
-            setSession(null);
-            return "Success!";
+          // parse response json sent from server
+          const json = await res.json().catch((error) => {
+            console.error(error)
+            return error
+          });
+
+          // if server sends an error code, return the appropriate error message
+          // see mobile-backend routes/auth.ts for more information
+          if (res.status !== 200) {
+            switch (json.error) {
+              case "user-not-found":
+                return "No user to log out!";
+              case "network-request-failed":
+                return "Network request failed!";
+              case "internal-error":
+                return "Internal error!";
+              default:
+                return `Error: ${json.error}`;
+            }
           }
 
-          // return false message on failure
-          return "No User to log out!";
+          // reset the user and session
+          setUser(null);
+          setSession(null);
+          return "Success!";
         },
         session,
         isLoading,
