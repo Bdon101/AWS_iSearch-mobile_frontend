@@ -141,6 +141,31 @@ const styles = StyleSheet.create({
     marginBottom: 20,
     marginTop: 15,
   },
+  dropdownContainer: {
+    marginBottom: 10,
+  },
+  dropdownTitleContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: "#004d35",
+    padding: 25,
+    borderRadius: 5,
+  },
+  dropdownTitle: {
+    color: "white",
+    fontSize: 21,
+    marginLeft: 10,
+  },
+  dropdownItems: {
+    marginTop: 10,
+    paddingLeft: 10,
+  },
+  dropdownItem: {
+    padding: 10,
+    backgroundColor: "white",
+    marginVertical: 2,
+    borderRadius: 5,
+  },
 });
 
 export default FormHeader;
