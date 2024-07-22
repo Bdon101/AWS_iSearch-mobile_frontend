@@ -46,7 +46,7 @@ export function AssignmentNav({returnbutton=true}) {
 
 	return (
 		<ScrollView contentContainerStyle={styles.ContainerSpacing}>
-			<Text style={styles.FormNavTitle}>Assignmnet</Text>
+			<Text style={styles.FormNavTitle}>Assignment</Text>
 			<Text style={styles.FormNameText}>Team Assignment (SAR 104)</Text>
 			<Text style={styles.FormNameText}>Assignment List (ICS 204)</Text>
 			{(returnbutton) ? <ReturnToIncidentButton /> : ""}
@@ -121,6 +121,7 @@ export function MissingPersonQuestionnaireNav({returnbutton=true}) {
 	return (
 		<ScrollView contentContainerStyle={styles.ContainerSpacing}>
 			<Text style={styles.FormNavTitle}>Missing Person Questionnaire</Text>
+			<Text style={styles.FormNameText}>Missing Person Questionnaire</Text>
 			{(returnbutton) ? <ReturnToIncidentButton /> : ""}
 		</ScrollView>
 	)
@@ -163,6 +164,8 @@ export const styles = StyleSheet.create({
 	FormNameText: {
 		paddingVertical: 10,
 		paddingHorizontal: 20,
+		textDecorationLine: 'underline',
+		color: '#00568A'
 	},
 	ReturnButtonText: {
 		padding: 10,
