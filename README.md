@@ -32,6 +32,7 @@ Helpful Links
   - [Introduction](https://docs.expo.dev/get-started/introduction/)
   - [Tutorial](https://docs.expo.dev/tutorial/introduction/)
   - [Expo with Firebase](https://docs.expo.dev/guides/using-firebase/)
+  - [Expo Authentication](https://docs.expo.dev/router/reference/authentication/#using-react-context-and-route-groups)
   - [Google Auth](https://docs.expo.dev/guides/google-authentication/)
   - [Secure Storage](https://docs.expo.dev/versions/latest/sdk/securestore/)
   - [Environment Variables](https://docs.expo.dev/guides/environment-variables/)
