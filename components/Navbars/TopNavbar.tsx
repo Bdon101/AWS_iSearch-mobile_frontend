@@ -2,8 +2,8 @@ import {
 	View, 
 	TouchableOpacity,
 	Text, 
-	Button, 
-	StyleSheet
+	StyleSheet,
+	Pressable
 } from 'react-native';
 
 import { 
@@ -169,10 +169,9 @@ const TopNavBar = () => {
 
 				// the left button of the header always redirects to the incidents home page
 				headerLeft: () => (
-					<Button 
-						title='IntelliSAR' color='white' 
-						onPress={() => (navigation.navigate("Incidents" as never))}
-					/>
+					<Pressable onPress={() => (navigation.navigate("Incidents" as never))}>
+						<Text style={styles.headerButton}>IntelliSAR</Text>
+					</Pressable>
 				),
 				headerRight: () => <DrawerToggleButton tintColor='white'/>,
 			}}
@@ -241,6 +240,11 @@ const custColors = {
 }
 
 const styles = StyleSheet.create({
+	headerButton: {
+		color: 'white',
+		paddingLeft: 10,
+		fontSize: 22
+	},
 	drawerLable:  {
 		color: 'white'
 	},
