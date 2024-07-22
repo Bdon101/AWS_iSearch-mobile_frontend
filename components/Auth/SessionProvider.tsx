@@ -181,8 +181,8 @@ export function SessionProvider(props: React.PropsWithChildren) {
 
           // parse response json sent from server
           const json = await res.json().catch((error) => {
-            console.error(error)
-            return error
+            console.error(error);
+            return error;
           });
 
           // if server sends an error code, return the appropriate error message
