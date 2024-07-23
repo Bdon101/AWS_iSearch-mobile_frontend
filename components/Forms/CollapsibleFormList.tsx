@@ -108,9 +108,11 @@ const FormHeader: React.FC = () => {
             {openGroups[group] && (
               <View style={styles.dropdownItems}>
                 {dropdownGroups[group].map((item, idx) => (
-                  <Text key={idx} style={styles.dropdownItem}>
-                    {item.title}
-                  </Text>
+                  <TouchableOpacity key={idx} onPress={() => { /* Go to the form when clicking the item */ }}>
+                    <Text key={idx} style={styles.dropdownItem}>
+                      {item.title}
+                    </Text>
+                  </TouchableOpacity>
                 ))}
               </View>
             )}
