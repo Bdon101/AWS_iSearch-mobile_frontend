@@ -8,17 +8,11 @@ import { View, Text, Pressable } from "react-native";
 
 import TopNavBar from "@/components/Navbars/TopNavbar";
 import { NavigationContainer } from "@react-navigation/native";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 export default function RootLayout() {
   return (
-    //   <NavigationContainer independent={true}>
-    //     <StatusBar backgroundColor='white' barStyle='light-content' />
-    //     <TopNavBar />
-    //     {/* // <SessionProvider> For future use with authentication */}
-    //     {/* <Slot /> */}
-    //     {/* // </SessionProvider> */}
-    // </NavigationContainer>
-    <SessionProvider>
+     <SessionProvider>
       <ToastProvider
         placement="top"
         dangerIcon={<MaterialCommunityIcons name="close" color="#fff" />}
@@ -72,8 +66,12 @@ export default function RootLayout() {
           ),
         }}
       >
-        <Slot />
+        {/* <Slot /> */}
+        <NavigationContainer independent={true}>
+        <TopNavBar />
+        </NavigationContainer>
       </ToastProvider>
     </SessionProvider>
-  );
-}
+    );
+  }
+

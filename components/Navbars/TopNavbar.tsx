@@ -1,10 +1,4 @@
-import {
-	View, 
-	TouchableOpacity,
-	Text, 
-	StyleSheet,
-	Pressable
-} from 'react-native';
+import { View, TouchableOpacity, Text, StyleSheet, Pressable } from 'react-native';
 
 import { 
 	AllFormsNav,
@@ -17,6 +11,10 @@ import {
 	MissingPersonQuestionnaireNav
 } from './FormsNav';
 
+import { useSession } from "@/components/Auth/SessionProvider";
+import { router, useRouter } from "expo-router";
+import { useToast } from "react-native-toast-notifications";
+
 import { createDrawerNavigator, 
 			DrawerContentScrollView, 
 			DrawerToggleButton,
@@ -25,6 +23,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import { useNavigation } from '@react-navigation/native';
 import { DrawerNavigationHelpers } from '@react-navigation/drawer/lib/typescript/src/types';
+import SignIn from '@/app/sign-in';
 
 const Stack = createNativeStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -37,7 +36,8 @@ function TestSignIn() {
 	  <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
 		<Text style={{color: 'blue'}} 
 			onPress={() => {
-				navigation.navigate("Incidents" as never) //after auth -> incidents
+				// router.replace("/FormsNav") //after auth -> incidents
+				navigation.navigate("Incidents" as never)
 			}}>
 			sign in
 		</Text>
@@ -84,6 +84,30 @@ type CustomeDrawerContentProps = {
 
 // the contents of the drawer navigator
 function CustomDrawerContent(props: CustomeDrawerContentProps) {
+	const { signOut } = useSession();
+  	const toast = useToast();
+	const router = useRouter();
+
+	const handleSubmit = async (type: "signOut") => {
+		let res: string = "Failed";
+		if (type === "signOut") {
+		  res = await signOut();
+		}
+	
+		if (res === "Success!") {
+		  toast.show(res, {
+			type: "success",
+		  });
+	
+		  // Redirect to the sign-in page
+		  router.replace("/sign-in");
+		} else {
+		  toast.show(res, {
+			type: "danger",
+		  });
+		}
+	};
+
 	return (
 		<View style={{flex: 1, backgroundColor: custColors.standardGreen}}>
 			<DrawerContentScrollView >
@@ -146,7 +170,7 @@ function CustomDrawerContent(props: CustomeDrawerContentProps) {
 			{/* TODO: sign out button */}
 			<TouchableOpacity 
 				style={styles.signOutButton}
-				onPress={ () => console.log("signing out...") }
+				onPress={ () => handleSubmit("signOut") }
 			>
 				<Text style={styles.drawerLable}>
 					sign out
@@ -178,10 +202,12 @@ const TopNavBar = () => {
 			drawerContent={(props) => <CustomDrawerContent {...props} />}
 		>
 			{/* navigation screens, need to be changed */}
-			<Stack.Screen 
-				name="Root"
+			<Drawer.Screen 
+				name="sign-in"
 				component={TestSignIn}
 				options={{
+					// headerShown: false,
+					// swipeEnabled: false,
 					headerRight: () => <Text></Text>,
 				}}
 			/>
