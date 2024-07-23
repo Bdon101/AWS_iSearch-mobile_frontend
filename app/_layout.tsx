@@ -12,7 +12,7 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 export default function RootLayout() {
   return (
-     <SessionProvider>
+    <SessionProvider>
       <ToastProvider
         placement="top"
         dangerIcon={<MaterialCommunityIcons name="close" color="#fff" />}
@@ -66,12 +66,8 @@ export default function RootLayout() {
           ),
         }}
       >
-        {/* <Slot /> */}
-        <NavigationContainer independent={true}>
-        <TopNavBar />
-        </NavigationContainer>
+        <Slot />
       </ToastProvider>
     </SessionProvider>
-    );
-  }
-
+  );
+}
