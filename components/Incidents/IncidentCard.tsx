@@ -29,9 +29,7 @@ const IncidentCard: React.FC<IncidentCardProps> = ({ incident }) => {
       <View style={styles.card}>
         <View style={styles.cardBody}>
           <Text style={styles.cardText}>
-            {incident.data.incidentName.length > 24
-              ? `${incident.data.incidentName.substring(0, 24)}...`
-              : incident.data.incidentName}
+            {incident.data.incidentName}
           </Text>
         </View>
         <View style={styles.cardFooter}>
