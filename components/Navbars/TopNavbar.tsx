@@ -1,3 +1,5 @@
+// currently not being used, effectively copied into @app/(app)/incidents/[incidentId]/(tabs)/_layout.tsx
+
 import {
   View,
   TouchableOpacity,
