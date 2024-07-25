@@ -3,10 +3,10 @@ import { Text } from "react-native";
 import { useSession } from "@/components/Auth/SessionProvider";
 
 export default function AppLayout() {
-  const { session, isLoading } = useSession();
+  const { session, isSessionLoading } = useSession();
 
   // You can keep the splash screen open, or render a loading screen like we do here.
-  if (isLoading) {
+  if (isSessionLoading) {
     return <Text>Loading...</Text>;
   }
 
