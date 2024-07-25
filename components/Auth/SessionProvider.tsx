@@ -1,5 +1,6 @@
 import React from "react";
 import { useStorageState } from "../../hooks/storage/useStorageState";
+import { FirebaseUser } from "@/types/FirebaseUser";
 
 const AuthContext = React.createContext<{
   login: (email: string, password: string) => Promise<string>;
@@ -10,16 +11,18 @@ const AuthContext = React.createContext<{
     org: string,
     role: string,
   ) => Promise<string>;
-  signOut: () => Promise<string>;
+  signOut: (uid: string | undefined) => Promise<string>;
   session?: string | null;
-  isLoading: boolean;
-  user: JSON | null;
+  isSessionLoading: boolean;
+  isUserLoading: boolean;
+  user: FirebaseUser | null;
 }>({
   login: () => Promise.resolve(""),
   signUp: () => Promise.resolve(""),
   signOut: () => Promise.resolve(""),
   session: null,
-  isLoading: false,
+  isSessionLoading: false,
+  isUserLoading: false,
   user: null,
 });
 
@@ -38,6 +41,7 @@ export function useSession() {
 export function addAuthHeader(
   otherHeaders = {},
   session: string | null | undefined,
+  refreshToken: string | null | undefined,
 ) {
   if (!session) {
     return otherHeaders;
@@ -45,12 +49,13 @@ export function addAuthHeader(
   return {
     ...otherHeaders,
     Authorization: `Bearer ${session}`,
+    "refresh-token": refreshToken,
   };
 }
 
 export function SessionProvider(props: React.PropsWithChildren) {
-  const [[isLoading, session], setSession] = useStorageState("session");
-  const [user, setUser] = React.useState(null);
+  const [[isSessionLoading, session], setSession] = useStorageState("session");
+  const [[isUserLoading, user], setUser] = useStorageState("user");
 
   return (
     <AuthContext.Provider
@@ -103,12 +108,10 @@ export function SessionProvider(props: React.PropsWithChildren) {
 
           // if the user is successfully parsed, set the user and session
           if (user && idToken) {
-            setUser(user);
+            setUser(JSON.stringify(user));
             setSession(idToken);
             return "Success!";
           }
-          setUser(user);
-          setSession(idToken);
 
           // return unexpected error message if there's wacky behavior
           return "Unexpected error, please try again!";
@@ -172,7 +175,7 @@ export function SessionProvider(props: React.PropsWithChildren) {
 
           // if successful set the user and session token
           if (user && idToken) {
-            setUser(user);
+            setUser(JSON.stringify(user));
             setSession(idToken);
             return "Success!";
           }
@@ -180,12 +183,16 @@ export function SessionProvider(props: React.PropsWithChildren) {
           // return unexpected error message if there's wacky behavior
           return "Unexpected error, please try again!";
         },
-        signOut: async () => {
+        signOut: async (uid: string | undefined) => {
           // log out the user on the server and reset the session
           const res: Response = await fetch(
             `${process.env.EXPO_PUBLIC_API_URL}/auth/logout`,
             {
               method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({ uid }),
             },
           ).catch((error) => {
             console.error(error);
@@ -219,8 +226,10 @@ export function SessionProvider(props: React.PropsWithChildren) {
           return "Success!";
         },
         session,
-        isLoading,
-        user,
+        isSessionLoading,
+        isUserLoading,
+        // Parse the user as a FirebaseUser to get access to fields in other files easier
+        user: JSON.parse(user as string) as FirebaseUser,
       }}
     >
       {props.children}
