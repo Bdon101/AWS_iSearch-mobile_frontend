@@ -28,7 +28,9 @@ const IncidentCard: React.FC<IncidentCardProps> = ({ incident }) => {
     <TouchableOpacity style={styles.cardContainer}>
       <View style={styles.card}>
         <View style={styles.cardBody}>
-          <Text style={styles.cardText}>{incident.data.incidentName}</Text>
+          <Text style={styles.cardText}>
+            {incident.data.incidentName}
+          </Text>
         </View>
         <View style={styles.cardFooter}>
           <Text style={styles.boldText}>Incident Name:</Text>
