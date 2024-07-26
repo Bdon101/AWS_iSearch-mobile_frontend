@@ -78,8 +78,11 @@ const FormHeader: React.FC = () => {
         useNativeDriver: true,
       }).start();
 
+      // Creates a new state object
       return {
+        // Creates a shallow copy of the prevState
         ...prevState,
+        // Sets the group/dropdown menu to open state
         [group]: isOpen,
       };
     });
