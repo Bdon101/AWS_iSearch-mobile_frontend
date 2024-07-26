@@ -86,7 +86,7 @@ const FormHeader: React.FC = () => {
   };
   
   return (
-    <ScrollView style={styles.container}>
+    <ScrollView style={styles.outerContainer}>
       <View style={styles.navbar}>
         <Text style={styles.navbarBrand}>IntelliSAR</Text>
         <View>
@@ -128,13 +128,17 @@ const screenWidth = Dimensions.get('window').width;
 const screenHeight = Dimensions.get('window').height;
 
 const styles = StyleSheet.create({
-  container: {
-    width: screenWidth,
+  // container: {
+  //   width: screenWidth,
+  //   flex: 1,
+  // },
+  outerContainer: {
     flex: 1,
+    width: screenWidth,
+    backgroundColor: "#00563A",
   },
   navbar: {
     backgroundColor: "#00563A",
-    height: screenHeight,
     padding: 10,
   },
   navbarBrand: {
