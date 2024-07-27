@@ -7,8 +7,8 @@ interface DropdownItem {
     path: string;
 }
 
-const dropdownGroups = {
-    "Check-in and Briefing": [
+const dropdownGroups: { [key: string]: DropdownItem[] } = {
+  "Check-in and Briefing": [
     { title: "General Briefing - Generic Incident (SAR 100)", path: "SAR100" },
     { title: "General Briefing - Missing Person (SAR 100A)", path: "SAR100A" },
     { title: "Individual Availability Assignment (SAR 131)", path: "SAR131" },
@@ -48,7 +48,7 @@ const dropdownGroups = {
   "Missing Person Questionnaire": [
     { title: "Missing Person Questionnaire", path: "MissingPerson" },
   ],
-}
+};
 
 const FormHeader: React.FC = () => {
   // Tracks the open/close state of each dropdown menu
@@ -128,7 +128,6 @@ const FormHeader: React.FC = () => {
 }
 
 const screenWidth = Dimensions.get('window').width;
-const screenHeight = Dimensions.get('window').height;
 
 const styles = StyleSheet.create({
   // container: {
