@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, Text, TouchableOpacity, StyleSheet, ScrollView, Dimensions, Animated } from "react-native";
+import { View, Text, TouchableOpacity, StyleSheet, ScrollView, Animated } from "react-native";
 import { Ionicons } from '@expo/vector-icons';
 
 interface DropdownItem {
@@ -127,16 +127,9 @@ const FormHeader: React.FC = () => {
   );
 }
 
-const screenWidth = Dimensions.get('window').width;
-
 const styles = StyleSheet.create({
-  // container: {
-  //   width: screenWidth,
-  //   flex: 1,
-  // },
   outerContainer: {
     flex: 1,
-    width: screenWidth,
     backgroundColor: "#00563A",
   },
   navbar: {
@@ -145,9 +138,8 @@ const styles = StyleSheet.create({
   },
   navbarBrand: {
     color: "white",
-    fontSize: 20,
+    fontSize: 30,
     marginBottom: 20,
-    marginTop: 15,
   },
   dropdownContainer: {
     marginBottom: 10,
@@ -161,8 +153,8 @@ const styles = StyleSheet.create({
   },
   dropdownTitle: {
     color: "white",
-    fontSize: 21,
-    marginLeft: 10,
+    fontSize: 16,
+    marginHorizontal: 10,
   },
   dropdownItems: {
     marginTop: 10,

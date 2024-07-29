@@ -1,18 +1,12 @@
 import { router } from "expo-router";
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native'
-
-import { DrawerNavigationHelpers } from "@react-navigation/drawer/lib/typescript/src/types";
+import { SafeAreaView, Text, TouchableOpacity, StyleSheet } from 'react-native'
 
 import { useToast } from "react-native-toast-notifications";
 import { useSession } from "@/components/Auth/SessionProvider";
 
-type CustomeDrawerContentProps = {
-	navigation: DrawerNavigationHelpers;
-};
-
 // custom content for the incident page drawer
 // only content is the signout button
-export function CustomSignOutDrawer(props: CustomeDrawerContentProps) {
+export function CustomSignOutDrawer() {
 	const { signOut } = useSession();
 	const toast = useToast();
   
@@ -38,14 +32,17 @@ export function CustomSignOutDrawer(props: CustomeDrawerContentProps) {
 	};
   
 	return (
-	  <View style={{ flex: 1, backgroundColor: custColors.standardGreen }}>
+	  <SafeAreaView style={{ flex: 1, backgroundColor: custColors.standardGreen }}>
+		<Text style={styles.navbarBrand}>IntelliSAR</Text>
+
+		{/* sign out button at the bottom of the drawer */}
 		<TouchableOpacity
 		  style={styles.signOutButton}
 		  onPress={() => handleSubmit("signOut")}
 		>
-		  <Text style={styles.drawerLable}>sign out</Text>
+		  <Text style={styles.drawerLable}>Sign Out</Text>
 		</TouchableOpacity>
-	  </View>
+	  </SafeAreaView>
 	);
 }
 
@@ -59,9 +56,15 @@ const styles = StyleSheet.create({
 	drawerLable: {
 		color: "white",
 	},
+	navbarBrand: {
+		color: "white",
+		fontSize: 30,
+		paddingHorizontal: 20,
+	},
 	signOutButton: {
 		backgroundColor: custColors.darkTintGreen,
 		height: 60,
+		fontSize: 16,
 		justifyContent: "center",
 		alignItems: "center",
 		borderTopLeftRadius: 40,

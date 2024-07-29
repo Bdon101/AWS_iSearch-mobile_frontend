@@ -1,18 +1,13 @@
 import { router } from "expo-router";
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native'
-
-import { DrawerContentScrollView, DrawerItem } from "@react-navigation/drawer"
-import { DrawerNavigationHelpers } from "@react-navigation/drawer/lib/typescript/src/types";
+import { SafeAreaView, Text, TouchableOpacity, StyleSheet } from 'react-native'
 
 import { useToast } from "react-native-toast-notifications";
 import { useSession } from "@/components/Auth/SessionProvider";
 
-type CustomeDrawerContentProps = {
-	navigation: DrawerNavigationHelpers;
-};
+import FormHeader from "../Forms/CollapsibleFormList";
 
 // custom content for the incident navigation drawer 
-export function CustomDrawerContent(props: CustomeDrawerContentProps) {
+export function CustomDrawerContent() {
 	const { signOut } = useSession();
 	const toast = useToast();
   
@@ -38,73 +33,18 @@ export function CustomDrawerContent(props: CustomeDrawerContentProps) {
 	};
   
 	return (
-	  <View style={{ flex: 1, backgroundColor: custColors.standardGreen }}>
-		<DrawerContentScrollView>
-			{/* 
-				TODO:
-				display the name of the opened incident, 
-				onPress => return to incident dashboard 
-				*/}
-			<Text
-				style={styles.drawerName}
-				onPress={() => props.navigation.toggleDrawer()}
-			>
-				[Incident Name]
-			</Text>
-	
-			{/*  
-				TODO: each item [should] redirect to a nav page of the specified forms
-			*/}
-			<DrawerItem
-				label={"All Forms"}
-				labelStyle={styles.drawerLable}
-				onPress={() => router.push("/(formViews)/AllForms")}
-			/>
-			<DrawerItem
-				label={"Check-in and Briefing"}
-				labelStyle={styles.drawerLable}
-				onPress={() => router.push("/(formViews)/AllForms")}
-			/>
-			<DrawerItem
-				label={"Assignment"}
-				labelStyle={styles.drawerLable}
-				onPress={() => router.push("/(formViews)/AllForms")}
-			/>
-			<DrawerItem
-				label={"Debriefing"}
-				labelStyle={styles.drawerLable}
-				onPress={() => router.push("/(formViews)/AllForms")}
-			/>
-			<DrawerItem
-				label={"Clues"}
-				labelStyle={styles.drawerLable}
-				onPress={() => router.push("/(formViews)/AllForms")}
-			/>
-			<DrawerItem
-				label={"ICS"}
-				labelStyle={styles.drawerLable}
-				onPress={() => router.push("/(formViews)/AllForms")}
-			/>
-			<DrawerItem
-				label={"Radio"}
-				labelStyle={styles.drawerLable}
-				onPress={() => router.push("/(formViews)/AllForms")}
-			/>
-			<DrawerItem
-				label={"Missing Person Questionare"}
-				labelStyle={styles.drawerLable}
-				onPress={() => router.push("/(formViews)/AllForms")}
-			/>
-		</DrawerContentScrollView>
+	  <SafeAreaView style={{ flex: 1, backgroundColor: custColors.standardGreen }}>
+		{/* Collapsible Form Drawer Navigator */}
+		<FormHeader />
   
 		{/* sign out button at the bottom of the drawer */}
 		<TouchableOpacity
 		  style={styles.signOutButton}
 		  onPress={() => handleSubmit("signOut")}
 		>
-		  <Text style={styles.drawerLable}>sign out</Text>
+		  <Text style={styles.drawerLable}>Sign Out</Text>
 		</TouchableOpacity>
-	  </View>
+	  </SafeAreaView>
 	);
 }
 
@@ -128,6 +68,7 @@ const styles = StyleSheet.create({
 	signOutButton: {
 		backgroundColor: custColors.darkTintGreen,
 		height: 60,
+		fontSize: 16,
 		justifyContent: "center",
 		alignItems: "center",
 		borderTopLeftRadius: 40,

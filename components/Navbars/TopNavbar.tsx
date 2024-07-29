@@ -32,8 +32,8 @@ const TopNavBar = ({ signoutOnly = false }) => {
         // custom drawer contents for form navigation
         drawerContent={
           signoutOnly 
-          ? ((props) => <CustomSignOutDrawer {...props} />) 
-          : ((props) => <CustomDrawerContent {...props} />)
+          ? (() => <CustomSignOutDrawer />) 
+          : (() => <CustomDrawerContent />)
         }
       >
         {/* add <Drawer.Screen>s as needed  */}
