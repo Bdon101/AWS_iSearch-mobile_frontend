@@ -5,7 +5,6 @@ import { GestureHandlerRootView } from "react-native-gesture-handler"
 import { Drawer } from "expo-router/drawer";
 import { DrawerToggleButton } from "@react-navigation/drawer"
 import { CustomDrawerContent } from "@/components/Navbars/CustomDrawerContent";
-import { CustomSignOutDrawer } from "@/components/Navbars/CustomSignOutDrawer";
 
 
 // nav bar across the top of each page
@@ -30,11 +29,7 @@ const TopNavBar = ({ signoutOnly = false }) => {
         }}
 
         // custom drawer contents for form navigation
-        drawerContent={
-          signoutOnly 
-          ? (() => <CustomSignOutDrawer />) 
-          : (() => <CustomDrawerContent />)
-        }
+        drawerContent={(() => <CustomDrawerContent signoutOnly={signoutOnly} />)}
       >
         {/* add <Drawer.Screen>s as needed  */}
       </Drawer>

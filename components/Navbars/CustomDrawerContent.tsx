@@ -7,7 +7,7 @@ import { useSession } from "@/components/Auth/SessionProvider";
 import FormHeader from "../Forms/CollapsibleFormList";
 
 // custom content for the incident navigation drawer 
-export function CustomDrawerContent() {
+export function CustomDrawerContent({signoutOnly}: {signoutOnly: boolean}) {
 	const { signOut } = useSession();
 	const toast = useToast();
   
@@ -35,7 +35,7 @@ export function CustomDrawerContent() {
 	return (
 	  <SafeAreaView style={{ flex: 1, backgroundColor: custColors.standardGreen }}>
 		{/* Collapsible Form Drawer Navigator */}
-		<FormHeader />
+		{!signoutOnly && <FormHeader />}
   
 		{/* sign out button at the bottom of the drawer */}
 		<TouchableOpacity
