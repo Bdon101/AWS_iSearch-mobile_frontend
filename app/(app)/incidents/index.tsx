@@ -15,7 +15,6 @@ import {
   useSession,
   addAuthHeader,
 } from "../../../components/Auth/SessionProvider";
-//import { useSession } from "@/hooks/auth/auth";
 
 // Interface for the Incident data structure
 interface Incident {
@@ -29,11 +28,10 @@ interface Incident {
 
 // Main component/page for displaying the list of incidents
 export default function Index() {
-  //const { signOut } = useSession();
   const [query, setQuery] = useState(""); // State for search query
   const [incidents, setIncidents] = useState<Incident[]>([]); // State for incident data
   const [loading, setLoading] = useState(true);
-  const { session } = useSession();
+  const { session, user } = useSession();
 
   // Swap the x with your ip address in order to run on andriod sim with local host backend
   const API_ENDPOINT =
@@ -52,6 +50,9 @@ export default function Index() {
               "Content-Type": "application/json",
             },
             session,
+
+            // see User type in backend for more information
+            user?.stsTokenManager.refreshToken,
           ),
         });
         const data = await response.json();
