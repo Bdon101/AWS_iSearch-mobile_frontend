@@ -8,14 +8,14 @@ import FormHeader from "../Forms/CollapsibleFormList";
 
 // custom content for the incident navigation drawer 
 export function CustomDrawerContent({signoutOnly}: {signoutOnly: boolean}) {
-	const { signOut } = useSession();
+	const { signOut, user } = useSession();
 	const toast = useToast();
   
 	// sign out logic
 	const handleSubmit = async (type: "signOut") => {
 	  let res: string = "Failed";
-	  if (type === "signOut") {
-		res = await signOut();
+	  if (type === "signOut" && user) {
+		res = await signOut(user.uid);
 	  }
   
 	  if (res === "Success!") {
