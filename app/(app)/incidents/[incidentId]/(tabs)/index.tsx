@@ -1,1 +1,5 @@
-// After clicking on an incident should end up here. Will eventually be dashboard for incident
+import { View } from "react-native"
+
+export function AllFormsView() {
+    return <View />
+}
