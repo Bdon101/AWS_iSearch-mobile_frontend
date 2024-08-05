@@ -4,8 +4,8 @@ import { useEffect } from "react";
 
 export default function Index() {
   useEffect(() => {
-    router.replace("/incidents/")
-  }, [router])
-  
+    router.replace("/incidents/");
+  }, [router]);
+
   return null;
 }
