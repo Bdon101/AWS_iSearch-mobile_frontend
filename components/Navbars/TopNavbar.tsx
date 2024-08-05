@@ -1,11 +1,10 @@
 import { router } from "expo-router";
-import { Text, Pressable, StyleSheet } from 'react-native'
+import { Text, Pressable, StyleSheet } from "react-native";
 
-import { GestureHandlerRootView } from "react-native-gesture-handler"
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { Drawer } from "expo-router/drawer";
-import { DrawerToggleButton } from "@react-navigation/drawer"
+import { DrawerToggleButton } from "@react-navigation/drawer";
 import { CustomDrawerContent } from "@/components/Navbars/CustomDrawerContent";
-
 
 // nav bar across the top of each page
 const TopNavBar = ({ signoutOnly = false }) => {
@@ -27,9 +26,8 @@ const TopNavBar = ({ signoutOnly = false }) => {
           // right button opens the drawer navigator
           headerRight: () => <DrawerToggleButton tintColor="white" />,
         }}
-
         // custom drawer contents for form navigation
-        drawerContent={(() => <CustomDrawerContent signoutOnly={signoutOnly} />)}
+        drawerContent={() => <CustomDrawerContent signoutOnly={signoutOnly} />}
       >
         {/* add <Drawer.Screen>s as needed  */}
       </Drawer>
@@ -48,7 +46,7 @@ const styles = StyleSheet.create({
     color: "white",
     paddingLeft: 10,
     fontSize: 22,
-  }
+  },
 });
 
 export default TopNavBar;

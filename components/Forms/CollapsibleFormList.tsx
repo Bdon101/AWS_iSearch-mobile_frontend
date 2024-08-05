@@ -1,10 +1,17 @@
 import React, { useState } from "react";
-import { View, Text, TouchableOpacity, StyleSheet, ScrollView, Animated } from "react-native";
-import { Ionicons } from '@expo/vector-icons';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  ScrollView,
+  Animated,
+} from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 
 interface DropdownItem {
-    title: string;
-    path: string;
+  title: string;
+  path: string;
 }
 
 const dropdownGroups: { [key: string]: DropdownItem[] } = {
@@ -22,10 +29,22 @@ const dropdownGroups: { [key: string]: DropdownItem[] } = {
   Debriefing: [
     { title: "Team Debriefing (SAR 110)", path: "SAR110" },
     { title: "Team Debriefing - Dog Supplement (SAR 111)", path: "SAR111" },
-    { title: "Team Debriefing - Area Search Supplement (SAR 112)", path: "SAR112" },
-    { title: "Team Debriefing - Equestrian Supplement (SAR 113)", path: "SAR113" },
-    { title: "Team Debriefing - Tracking Team Supplement (SAR 115)", path: "SAR115" },
-    { title: "Team Debriefing - Hasty Search Supplement (SAR 116)", path: "SAR116" },
+    {
+      title: "Team Debriefing - Area Search Supplement (SAR 112)",
+      path: "SAR112",
+    },
+    {
+      title: "Team Debriefing - Equestrian Supplement (SAR 113)",
+      path: "SAR113",
+    },
+    {
+      title: "Team Debriefing - Tracking Team Supplement (SAR 115)",
+      path: "SAR115",
+    },
+    {
+      title: "Team Debriefing - Hasty Search Supplement (SAR 116)",
+      path: "SAR116",
+    },
     { title: "Team Debriefing Supplement (SAR 119)", path: "SAR119" },
   ],
   Clues: [
@@ -61,7 +80,7 @@ const FormHeader: React.FC = () => {
     if (!rotationAnims[group]) {
       rotationAnims[group] = new Animated.Value(0);
     }
-    
+
     setOpenGroups((prevState) => {
       const isOpen = !prevState[group];
 
@@ -87,7 +106,7 @@ const FormHeader: React.FC = () => {
       };
     });
   };
-  
+
   return (
     <ScrollView style={styles.outerContainer}>
       <View style={styles.navbar}>
@@ -97,35 +116,52 @@ const FormHeader: React.FC = () => {
             <View key={index} style={styles.dropdownContainer}>
               {/* Render a TouchableOpacity for each dropdown menu to provide visual
               feedback and to toggle the dropdown menu */}
-              <TouchableOpacity onPress={() => toggleDropdown(group)} style={styles.dropdownTitleContainer}>
+              <TouchableOpacity
+                onPress={() => toggleDropdown(group)}
+                style={styles.dropdownTitleContainer}
+              >
                 {/* Rotate the caret symbol if a dropdown menu was toggled */}
-                <Animated.View style={{ transform: [{ rotate: rotationAnims[group]?.interpolate({
-                  inputRange: [0, 1],
-                  outputRange: ['0deg', '90deg'],
-                }) || '0deg' }] }}>
+                <Animated.View
+                  style={{
+                    transform: [
+                      {
+                        rotate:
+                          rotationAnims[group]?.interpolate({
+                            inputRange: [0, 1],
+                            outputRange: ["0deg", "90deg"],
+                          }) || "0deg",
+                      },
+                    ],
+                  }}
+                >
                   <Ionicons name="caret-forward" size={20} color="white" />
-              </Animated.View>
-              <Text style={styles.dropdownTitle}>{group}</Text>
-            </TouchableOpacity>
-            {/* If a dropdown menu was toggled, render its dropdown items */}
-            {openGroups[group] && (
-              <View style={styles.dropdownItems}>
-                {dropdownGroups[group].map((item, idx) => (
-                  <TouchableOpacity key={idx} onPress={() => { /* Go to the form when clicking the item */ }}>
-                    <Text key={idx} style={styles.dropdownItem}>
-                      {item.title}
-                    </Text>
-                  </TouchableOpacity>
-                ))}
-              </View>
-            )}
-          </View>
-        ))}
+                </Animated.View>
+                <Text style={styles.dropdownTitle}>{group}</Text>
+              </TouchableOpacity>
+              {/* If a dropdown menu was toggled, render its dropdown items */}
+              {openGroups[group] && (
+                <View style={styles.dropdownItems}>
+                  {dropdownGroups[group].map((item, idx) => (
+                    <TouchableOpacity
+                      key={idx}
+                      onPress={() => {
+                        /* Go to the form when clicking the item */
+                      }}
+                    >
+                      <Text key={idx} style={styles.dropdownItem}>
+                        {item.title}
+                      </Text>
+                    </TouchableOpacity>
+                  ))}
+                </View>
+              )}
+            </View>
+          ))}
         </View>
       </View>
     </ScrollView>
   );
-}
+};
 
 const styles = StyleSheet.create({
   outerContainer: {
@@ -145,8 +181,8 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   dropdownTitleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     backgroundColor: "#004d35",
     padding: 25,
     borderRadius: 5,
