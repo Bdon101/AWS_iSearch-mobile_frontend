@@ -5,9 +5,11 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { Drawer } from "expo-router/drawer";
 import { DrawerToggleButton } from "@react-navigation/drawer";
 import { CustomDrawerContent } from "@/components/Navbars/CustomDrawerContent";
+import { useScreen } from "@/components/Navbars/NavbarProvider";
 
 // nav bar across the top of each page
-const TopNavBar = ({ signoutOnly = false }) => {
+const TopNavBar = () => {
+  const { updateShowForms } = useScreen();
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <Drawer
@@ -18,7 +20,12 @@ const TopNavBar = ({ signoutOnly = false }) => {
 
           // the left button of the header redirects to the incidents home page
           headerLeft: () => (
-            <Pressable onPress={() => router.push("/incidents/")}>
+            <Pressable
+              onPress={() => {
+                updateShowForms(false);
+                router.push("/incidents/");
+              }}
+            >
               <Text style={styles.headerButton}>IntelliSAR</Text>
             </Pressable>
           ),
@@ -27,7 +34,7 @@ const TopNavBar = ({ signoutOnly = false }) => {
           headerRight: () => <DrawerToggleButton tintColor="white" />,
         }}
         // custom drawer contents for form navigation
-        drawerContent={() => <CustomDrawerContent signoutOnly={signoutOnly} />}
+        drawerContent={() => <CustomDrawerContent />}
       >
         {/* add <Drawer.Screen>s as needed  */}
       </Drawer>

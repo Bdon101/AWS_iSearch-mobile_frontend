@@ -3,13 +3,15 @@ import { SafeAreaView, Text, TouchableOpacity, StyleSheet } from "react-native";
 
 import { useToast } from "react-native-toast-notifications";
 import { useSession } from "@/components/Auth/SessionProvider";
+import { useScreen } from "@/components/Navbars/NavbarProvider";
 
 import FormHeader from "../Forms/CollapsibleFormList";
 
 // custom content for the incident navigation drawer
-export function CustomDrawerContent({ signoutOnly }: { signoutOnly: boolean }) {
+export function CustomDrawerContent() {
   const { signOut, user } = useSession();
   const toast = useToast();
+  const { showForms } = useScreen();
 
   // sign out logic
   const handleSubmit = async (type: "signOut") => {
@@ -37,7 +39,7 @@ export function CustomDrawerContent({ signoutOnly }: { signoutOnly: boolean }) {
       style={{ flex: 1, backgroundColor: custColors.standardGreen }}
     >
       {/* Collapsible Form Drawer Navigator */}
-      {!signoutOnly && <FormHeader />}
+      {showForms && <FormHeader />}
 
       {/* sign out button at the bottom of the drawer */}
       <TouchableOpacity
