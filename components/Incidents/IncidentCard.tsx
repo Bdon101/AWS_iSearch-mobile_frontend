@@ -28,7 +28,7 @@ const IncidentCard: React.FC<IncidentCardProps> = ({ incident }) => {
   return (
     <TouchableOpacity
       style={styles.cardContainer}
-      onPress={() => router.push(`/incidents/${incident.id}`)}
+      onPress={() => router.push(`/incidents/allSubmittedForms/${incident.id}`)}
     >
       <View style={styles.card}>
         <View style={styles.cardBody}>

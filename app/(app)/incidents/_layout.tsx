@@ -4,7 +4,7 @@ export default function DynamicIncident() {
     return (
     <Stack>
         <Stack.Screen name="index" options={{ headerShown: false }} />
-        <Stack.Screen name="[incidentId]" options={{ headerShown: false }} />
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
     </Stack>
     )
 };

@@ -16,7 +16,7 @@ export default function TabLayout() {
       }}
     >
       <Tabs.Screen
-        name="index"
+        name="allSubmittedForms/[incidentid]"
         options={{
           title: "All Submitted Forms",
           tabBarIcon: ({ color }) => (
@@ -25,7 +25,7 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="mySubmittedForms"
+        name="mySubmittedForms/[incidentid]"
         options={{
           title: "My Submitted Forms",
           tabBarIcon: ({ color }) => (
@@ -34,7 +34,7 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="mySavedForms"
+        name="mySavedForms/[incidentid]"
         options={{
           title: "My Saved Forms",
           tabBarIcon: ({ color }) => (
