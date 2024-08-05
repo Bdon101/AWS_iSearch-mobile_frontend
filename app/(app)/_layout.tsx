@@ -1,6 +1,8 @@
-import { Redirect, Stack } from "expo-router";
+import { Redirect } from "expo-router";
 import { Text } from "react-native";
 import { useSession } from "@/components/Auth/SessionProvider";
+
+import TopNavBar from "@/components/Navbars/TopNavbar";
 
 export default function AppLayout() {
   const { session, isSessionLoading } = useSession();
@@ -19,5 +21,5 @@ export default function AppLayout() {
   }
 
   // This layout can be deferred because it's not the root layout.
-  return <Stack />;
+  return <TopNavBar />;
 }
