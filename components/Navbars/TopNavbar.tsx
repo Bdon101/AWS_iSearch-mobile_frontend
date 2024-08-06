@@ -15,7 +15,6 @@ const TopNavBar = () => {
 
   // if on the main incidents page, make sure form list is toggled off
   useEffect(() => {
-    console.log(pathName)
     if (pathName === '/incidents') {
       updateShowForms(false)
     }
@@ -33,8 +32,9 @@ const TopNavBar = () => {
           headerLeft: () => (
             <Pressable
               onPress={() => {
+                // if already on the incidents page, do nothing; else redirect
                 if (pathName !== '/incidents') {
-                  router.replace("/incidents/");
+                  router.replace("/incidents");
                 }
               }}
             >
