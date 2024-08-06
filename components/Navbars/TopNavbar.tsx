@@ -1,5 +1,6 @@
-import { router } from "expo-router";
+import { router, usePathname } from "expo-router";
 import { Text, Pressable, StyleSheet } from "react-native";
+import { useEffect } from "react";
 
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { Drawer } from "expo-router/drawer";
@@ -10,6 +11,16 @@ import { useScreen } from "@/components/Navbars/NavbarProvider";
 // nav bar across the top of each page
 const TopNavBar = () => {
   const { updateShowForms } = useScreen();
+  const pathName  = usePathname();
+
+  // if on the main incidents page, make sure form list is toggled off
+  useEffect(() => {
+    console.log(pathName)
+    if (pathName === '/incidents') {
+      updateShowForms(false)
+    }
+  }, [pathName]);
+
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <Drawer
@@ -22,8 +33,9 @@ const TopNavBar = () => {
           headerLeft: () => (
             <Pressable
               onPress={() => {
-                updateShowForms(false);
-                router.push("/incidents/");
+                if (pathName !== '/incidents') {
+                  router.push("/incidents/");
+                }
               }}
             >
               <Text style={styles.headerButton}>IntelliSAR</Text>
