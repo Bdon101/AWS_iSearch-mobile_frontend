@@ -11,7 +11,7 @@ import { useScreen } from "@/components/Navbars/NavbarProvider";
 // nav bar across the top of each page
 const TopNavBar = () => {
   const { updateShowForms } = useScreen();
-  const pathName  = usePathname();
+  const pathName = usePathname();
 
   // if on the main incidents page, make sure form list is toggled off
   useEffect(() => {
@@ -34,7 +34,7 @@ const TopNavBar = () => {
             <Pressable
               onPress={() => {
                 if (pathName !== '/incidents') {
-                  router.push("/incidents/");
+                  router.replace("/incidents/");
                 }
               }}
             >
