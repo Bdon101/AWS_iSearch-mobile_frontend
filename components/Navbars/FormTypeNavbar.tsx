@@ -1,17 +1,38 @@
 import React from "react";
 import { Octicons, FontAwesome, Ionicons } from "@expo/vector-icons";
+import { Text, Dimensions } from "react-native";
 import { Tabs } from "expo-router";
 
+interface CustomTabLabelProps {
+  label: string;
+}
+
+function CustomTabLabel({ label }: CustomTabLabelProps) {
+  return (
+    <Text style={{ textAlign: "center", fontSize: 12, color: "#002010" }}>
+      {label}
+    </Text>
+  );
+}
+
 export default function TabLayout() {
+  const screenHeight = Dimensions.get("window").height;
+
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: "blue",
+        tabBarActiveTintColor: "#002010",
+        tabBarInactiveTintColor: "#000",
         tabBarStyle: {
-          backgroundColor: "#B3B2B2",
+          backgroundColor: "#F5F5F5",
+          paddingVertical: 10,
+          height: screenHeight * 0.11, // 8% of the screen height
+          borderTopColor: "#ccc",
         },
         tabBarLabelStyle: {
-          marginBottom: 5,
+          fontSize: 12,
+          textAlign: "center",
+          flexWrap: "wrap",
         },
       }}
     >
@@ -22,6 +43,7 @@ export default function TabLayout() {
           tabBarIcon: ({ color }) => (
             <FontAwesome name="paper-plane" size={24} color={color} />
           ),
+          tabBarLabel: () => <CustomTabLabel label={"All Submitted\nForms"} />,
         }}
       />
       <Tabs.Screen
@@ -31,6 +53,7 @@ export default function TabLayout() {
           tabBarIcon: ({ color }) => (
             <Octicons name="person" size={24} color={color} />
           ),
+          tabBarLabel: () => <CustomTabLabel label={"My Submitted\nForms"} />,
         }}
       />
       <Tabs.Screen
@@ -40,6 +63,7 @@ export default function TabLayout() {
           tabBarIcon: ({ color }) => (
             <Ionicons name="save" size={24} color={color} />
           ),
+          tabBarLabel: () => <CustomTabLabel label={"My Saved\nForms"} />,
         }}
       />
     </Tabs>
