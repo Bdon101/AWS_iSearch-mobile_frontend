@@ -1,7 +1,7 @@
 import React from "react";
 import { Octicons, FontAwesome, Ionicons } from "@expo/vector-icons";
 import { Text, Dimensions } from "react-native";
-import { Tabs } from "expo-router";
+import { Tabs, useLocalSearchParams } from "expo-router";
 
 interface CustomTabLabelProps {
   label: string;
@@ -17,6 +17,8 @@ function CustomTabLabel({ label }: CustomTabLabelProps) {
 
 export default function TabLayout() {
   const screenHeight = Dimensions.get("window").height;
+  const { incidentid } = useLocalSearchParams(); // Get the incident ID from the route params
+  console.log("tabs: ", incidentid);
 
   return (
     <Tabs
@@ -48,6 +50,7 @@ export default function TabLayout() {
       />
       <Tabs.Screen
         name="mySubmittedForms/[incidentid]"
+        initialParams={{ incidentid }} // Pass the incidentId as initial params directly here
         options={{
           title: "My Submitted Forms",
           tabBarIcon: ({ color }) => (
@@ -58,6 +61,7 @@ export default function TabLayout() {
       />
       <Tabs.Screen
         name="mySavedForms/[incidentid]"
+        initialParams={{ incidentid }} // Pass the incidentId as initial params directly here
         options={{
           title: "My Saved Forms",
           tabBarIcon: ({ color }) => (
