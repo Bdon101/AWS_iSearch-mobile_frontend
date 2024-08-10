@@ -35,7 +35,7 @@ const MySubmittedForms: React.FC = () => {
       try {
         console.log("triggered");
         const response = await fetch(
-          `http://192.168.0.220:8000/user-submitted/${incidentid}/forms`, // Use the incident ID from params
+          `${process.env.EXPO_PUBLIC_API_URL}/user-submitted/${incidentid}/forms`, // Use the incident ID from params
           {
             method: "GET",
             headers: {

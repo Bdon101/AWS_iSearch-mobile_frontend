@@ -30,11 +30,11 @@ const AllSubmittedForms: React.FC = () => {
       try {
         console.log("Token being used for fetch:", session);
         console.log(
-          `Fetching URL: http://192.168.0.220:8000/incidents/${incidentid}/forms`,
+          `Fetching URL: ${process.env.EXPO_PUBLIC_API_URL}/incidents/${incidentid}/forms`,
         );
 
         const response = await fetch(
-          `http://192.168.0.220:8000/incidents/${incidentid}/forms`,
+          `${process.env.EXPO_PUBLIC_API_URL}/incidents/${incidentid}/forms`,
           {
             method: "GET",
             headers: {
