@@ -1,4 +1,3 @@
-// Incident Page. Display all incident cards
 import React, { useEffect, useState } from "react";
 import {
   Text,
@@ -11,10 +10,8 @@ import {
   Platform,
 } from "react-native";
 import IncidentCard from "../../../components/Incidents/IncidentCard";
-import {
-  useSession,
-  addAuthHeader,
-} from "../../../components/Auth/SessionProvider";
+import { useSession } from "../../../components/Auth/SessionProvider";
+import { useRouter } from "expo-router";
 
 // Interface for the Incident data structure
 interface Incident {
@@ -28,50 +25,58 @@ interface Incident {
 
 // Main component/page for displaying the list of incidents
 export default function Index() {
-  const [query, setQuery] = useState(""); // State for search query
-  const [incidents, setIncidents] = useState<Incident[]>([]); // State for incident data
+  const [query, setQuery] = useState("");
+  const [incidents, setIncidents] = useState<Incident[]>([]);
   const [loading, setLoading] = useState(true);
-  const { session, user } = useSession();
+  const { session } = useSession();
+  const router = useRouter(); // Hook for navigation
 
-  // Swap the x with your ip address in order to run on andriod sim with local host backend
   const API_ENDPOINT =
     Platform.OS === "android"
       ? process.env.EXPO_PUBLIC_API_URL
       : "http://localhost:8000";
 
-  // Fetch incidents data from the server
   useEffect(() => {
     const fetchIncidents = async () => {
       try {
+        console.log("Session Token:", session);
         const response = await fetch(`${API_ENDPOINT}/incidents`, {
           method: "GET",
-          headers: addAuthHeader(
-            {
-              "Content-Type": "application/json",
-            },
-            session,
-
-            // see User type in backend for more information
-            user?.stsTokenManager.refreshToken,
-          ),
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${session}`, // Include the token in the Authorization header
+          },
         });
+
         const data = await response.json();
+
         if (Array.isArray(data)) {
-          setIncidents(data); // Set incident data is response is an array
+          console.log(
+            "Incident IDs:",
+            data.map((incident) => incident.id)
+          );
+          setIncidents(data);
         } else {
           console.error("Fetched data is not an array:", data);
         }
       } catch (error) {
         console.error("Error fetching incidents:", error);
       } finally {
-        setLoading(false); // Sets loading to false after data is fetched
+        setLoading(false);
       }
     };
 
     fetchIncidents();
-  }, []);
+  }, [API_ENDPOINT, session]);
 
-  // Filter incidents based on search query (name and case number)
+  if (loading) {
+    return (
+      <View style={styles.loadingContainer}>
+        <ActivityIndicator size="large" color="#006CF5" />
+      </View>
+    );
+  }
+
   const filteredIncidents = Array.isArray(incidents)
     ? incidents.filter(
         (incident) =>
@@ -80,18 +85,9 @@ export default function Index() {
             .includes(query.toLowerCase()) ||
           incident.data.incidentNumber
             .toLowerCase()
-            .includes(query.toLowerCase()),
+            .includes(query.toLowerCase())
       )
     : [];
-
-  // Show loading indicator while data is being fetched
-  if (loading) {
-    return (
-      <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#006CF5" />
-      </View>
-    );
-  }
 
   return (
     <View style={styles.container}>
@@ -106,7 +102,18 @@ export default function Index() {
       </View>
       <FlatList
         data={filteredIncidents}
-        renderItem={({ item }) => <IncidentCard incident={item} />}
+        renderItem={({ item }) => (
+          <IncidentCard
+            incident={item}
+            onPress={() => {
+              console.log(
+                "Navigating to AllSubmittedForms with incidentId:",
+                item.id
+              );
+              router.push(`/incidents/allSubmittedForms/${item.id}`);
+            }} // Navigate to AllSubmittedForms with the incident ID
+          />
+        )}
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.list}
       />
@@ -120,7 +127,6 @@ export default function Index() {
   );
 }
 
-// Styles for the page/components
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -145,7 +151,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   list: {
-    paddingBottom: 80, // Ensure there's enough space for the button
+    paddingBottom: 80,
     alignItems: "center",
   },
   button: {
