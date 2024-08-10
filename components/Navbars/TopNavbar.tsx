@@ -15,7 +15,9 @@ const TopNavBar = () => {
 
   // if on the main incidents page, make sure form list is toggled off
   useEffect(() => {
-    if (pathName === "/incidents") {
+    if (pathName.includes("incidents/")) {
+      updateShowForms(true);
+    } else {
       updateShowForms(false);
     }
   }, [pathName, updateShowForms]);
