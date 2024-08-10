@@ -53,7 +53,7 @@ export default function Index() {
         if (Array.isArray(data)) {
           console.log(
             "Incident IDs:",
-            data.map((incident) => incident.id)
+            data.map((incident) => incident.id),
           );
           setIncidents(data);
         } else {
@@ -85,7 +85,7 @@ export default function Index() {
             .includes(query.toLowerCase()) ||
           incident.data.incidentNumber
             .toLowerCase()
-            .includes(query.toLowerCase())
+            .includes(query.toLowerCase()),
       )
     : [];
 
@@ -108,7 +108,7 @@ export default function Index() {
             onPress={() => {
               console.log(
                 "Navigating to AllSubmittedForms with incidentId:",
-                item.id
+                item.id,
               );
               router.push(`/incidents/allSubmittedForms/${item.id}`);
             }} // Navigate to AllSubmittedForms with the incident ID

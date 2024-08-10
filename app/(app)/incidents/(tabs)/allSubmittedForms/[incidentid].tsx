@@ -45,14 +45,17 @@ const AllSubmittedForms: React.FC = () => {
         );
 
         if (!response.ok) {
-          console.error("Response status:", response.status);
-          throw new Error(
-            `Failed to fetch forms with status: ${response.status}`,
-          );
+          if (response.status === 404) {
+            setForms([]);
+          } else {
+            throw new Error(
+              `Failed to fetch forms with status: ${response.status}`,
+            );
+          }
+        } else {
+          const data = await response.json();
+          setForms(data);
         }
-
-        const data = await response.json();
-        setForms(data);
       } catch (error) {
         console.error("Error fetching forms:", error);
         return error;
