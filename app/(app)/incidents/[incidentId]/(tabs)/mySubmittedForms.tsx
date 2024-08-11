@@ -1,13 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { View, Text, ScrollView, StyleSheet, Dimensions } from "react-native";
-import { useRoute, RouteProp } from "@react-navigation/native";
 import { useSession } from "../../../../../components/Auth/SessionProvider";
 import Form from "../../../../../components/Forms/Form"; // Adjust the path to where FormCard is located
-
-// Define the type for your route params
-interface MySubmittedFormsRouteParams {
-  incidentid: string;
-}
+import { useLocalSearchParams } from "expo-router";
 
 interface FormData {
   id: string;
@@ -21,9 +16,7 @@ interface FormData {
 }
 
 const MySubmittedForms: React.FC = () => {
-  const { params } =
-    useRoute<RouteProp<{ params: MySubmittedFormsRouteParams }, "params">>();
-  const { incidentid } = params; // Extract the actual incident ID from params
+  const { incidentId } = useLocalSearchParams(); // Extract the actual incident ID from params
 
   const { session } = useSession();
   const [forms, setForms] = useState<FormData[]>([]);
@@ -35,7 +28,7 @@ const MySubmittedForms: React.FC = () => {
       try {
         console.log("triggered");
         const response = await fetch(
-          `${process.env.EXPO_PUBLIC_API_URL}/user-submitted/${incidentid}/forms`, // Use the incident ID from params
+          `${process.env.EXPO_PUBLIC_API_URL}/user-submitted/${incidentId}/forms`, // Use the incident ID from params
           {
             method: "GET",
             headers: {
@@ -66,7 +59,7 @@ const MySubmittedForms: React.FC = () => {
     };
 
     fetchForms();
-  }, [incidentid, session]);
+  }, [incidentId, session]);
 
   if (loading) {
     return <Text>Loading...</Text>;

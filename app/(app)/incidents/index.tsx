@@ -110,7 +110,7 @@ export default function Index() {
                 "Navigating to AllSubmittedForms with incidentId:",
                 item.id,
               );
-              router.push(`/incidents/allSubmittedForms/${item.id}`);
+              router.push(`/incidents/${item.id}/allSubmittedForms`);
             }} // Navigate to AllSubmittedForms with the incident ID
           />
         )}

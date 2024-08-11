@@ -1,13 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { View, Text, ScrollView, StyleSheet, Dimensions } from "react-native";
-import { useRoute, RouteProp } from "@react-navigation/native";
+import { View, Text, ScrollView, StyleSheet } from "react-native";
+import { useLocalSearchParams } from "expo-router";
 import { useSession } from "../../../../../components/Auth/SessionProvider";
 import Form from "../../../../../components/Forms/Form"; // Adjust the path to where FormCard is located
-
-// Define the type for your route params
-interface MySavedFormsRouteParams {
-  incidentid: string;
-}
 
 interface FormData {
   id: string;
@@ -20,22 +15,25 @@ interface FormData {
   };
 }
 
-const MySavedForms: React.FC = () => {
-  const { params } =
-    useRoute<RouteProp<{ params: MySavedFormsRouteParams }, "params">>();
-  const { incidentid } = params; // Extract the actual incident ID from params
-
+const AllSubmittedForms: React.FC = () => {
+  const { incidentId } = useLocalSearchParams(); // Get the route params
   const { session } = useSession();
   const [forms, setForms] = useState<FormData[]>([]);
   const [loading, setLoading] = useState(true);
   const [error] = useState(null);
 
+  console.log("the route id is:", incidentId);
+
   useEffect(() => {
     const fetchForms = async () => {
       try {
-        console.log("triggered");
+        console.log("Token being used for fetch:", session);
+        console.log(
+          `Fetching URL: ${process.env.EXPO_PUBLIC_API_URL}/incidents/${incidentId}/forms`,
+        );
+
         const response = await fetch(
-          `${process.env.EXPO_PUBLIC_API_URL}/user-saved/${incidentid}/forms`, // Use the incident ID from params
+          `${process.env.EXPO_PUBLIC_API_URL}/incidents/${incidentId}/forms`,
           {
             method: "GET",
             headers: {
@@ -58,7 +56,7 @@ const MySavedForms: React.FC = () => {
           setForms(data);
         }
       } catch (error) {
-        console.log(error);
+        console.error("Error fetching forms:", error);
         return error;
       } finally {
         setLoading(false);
@@ -66,14 +64,14 @@ const MySavedForms: React.FC = () => {
     };
 
     fetchForms();
-  }, [incidentid, session]);
+  }, [incidentId, session]);
 
   if (loading) {
     return <Text>Loading...</Text>;
   }
 
   if (error) {
-    return <Text>{error}</Text>;
+    return <Text>Error: {error}</Text>;
   }
 
   return (
@@ -90,16 +88,14 @@ const MySavedForms: React.FC = () => {
             />
           ))
         ) : (
-          <Text>You didn't save any forms.</Text>
+          <Text>No forms found for this incident.</Text>
         )}
       </ScrollView>
     </View>
   );
 };
 
-export default MySavedForms;
-
-const screenWidth = Dimensions.get("window").width;
+export default AllSubmittedForms;
 
 const styles = StyleSheet.create({
   container: {
@@ -110,43 +106,5 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     alignItems: "center",
     padding: 20,
-  },
-  cardContainer: {
-    marginBottom: 16,
-    alignItems: "center",
-  },
-  card: {
-    backgroundColor: "#fff",
-    borderRadius: 8,
-    overflow: "hidden",
-    shadowColor: "#000",
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    shadowOffset: { width: 0, height: 2 },
-    width: screenWidth * 0.8,
-  },
-  cardBody: {
-    padding: 16,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  cardText: {
-    fontSize: 16,
-    textAlign: "center",
-    fontWeight: "bold",
-  },
-  cardSubtitle: {
-    fontSize: 14,
-    textAlign: "center",
-    color: "#555",
-  },
-  cardFooter: {
-    backgroundColor: "#003021",
-    padding: 16,
-  },
-  boldText: {
-    fontWeight: "bold",
-    color: "white",
-    marginTop: 8,
   },
 });

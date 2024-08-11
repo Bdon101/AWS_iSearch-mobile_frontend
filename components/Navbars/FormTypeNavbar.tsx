@@ -39,7 +39,7 @@ export default function TabLayout() {
       }}
     >
       <Tabs.Screen
-        name="allSubmittedForms/[incidentid]"
+        name="allSubmittedForms"
         options={{
           title: "All Submitted Forms",
           tabBarIcon: ({ color }) => (
@@ -49,7 +49,7 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="mySubmittedForms/[incidentid]"
+        name="mySubmittedForms"
         initialParams={{ incidentid }} // Pass the incidentId as initial params directly here
         options={{
           title: "My Submitted Forms",
@@ -60,7 +60,7 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="mySavedForms/[incidentid]"
+        name="mySavedForms"
         initialParams={{ incidentid }} // Pass the incidentId as initial params directly here
         options={{
           title: "My Saved Forms",

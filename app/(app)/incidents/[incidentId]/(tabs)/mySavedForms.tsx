@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { View, Text, ScrollView, StyleSheet } from "react-native";
-import { useLocalSearchParams } from "expo-router";
+import { View, Text, ScrollView, StyleSheet, Dimensions } from "react-native";
 import { useSession } from "../../../../../components/Auth/SessionProvider";
 import Form from "../../../../../components/Forms/Form"; // Adjust the path to where FormCard is located
+import { useLocalSearchParams } from "expo-router";
 
 interface FormData {
   id: string;
@@ -15,26 +15,19 @@ interface FormData {
   };
 }
 
-const AllSubmittedForms: React.FC = () => {
-  const params = useLocalSearchParams(); // Get the route params
-  const { incidentid } = params;
+const MySavedForms: React.FC = () => {
+  const { incidentId } = useLocalSearchParams();// Extract the actual incident ID from params
   const { session } = useSession();
   const [forms, setForms] = useState<FormData[]>([]);
   const [loading, setLoading] = useState(true);
   const [error] = useState(null);
 
-  console.log("the route id is:", incidentid);
-
   useEffect(() => {
     const fetchForms = async () => {
       try {
-        console.log("Token being used for fetch:", session);
-        console.log(
-          `Fetching URL: ${process.env.EXPO_PUBLIC_API_URL}/incidents/${incidentid}/forms`,
-        );
-
+        console.log("triggered");
         const response = await fetch(
-          `${process.env.EXPO_PUBLIC_API_URL}/incidents/${incidentid}/forms`,
+          `${process.env.EXPO_PUBLIC_API_URL}/user-saved/${incidentId}/forms`, // Use the incident ID from params
           {
             method: "GET",
             headers: {
@@ -57,7 +50,7 @@ const AllSubmittedForms: React.FC = () => {
           setForms(data);
         }
       } catch (error) {
-        console.error("Error fetching forms:", error);
+        console.log(error);
         return error;
       } finally {
         setLoading(false);
@@ -65,14 +58,14 @@ const AllSubmittedForms: React.FC = () => {
     };
 
     fetchForms();
-  }, [incidentid, session]);
+  }, [incidentId, session]);
 
   if (loading) {
     return <Text>Loading...</Text>;
   }
 
   if (error) {
-    return <Text>Error: {error}</Text>;
+    return <Text>{error}</Text>;
   }
 
   return (
@@ -89,14 +82,16 @@ const AllSubmittedForms: React.FC = () => {
             />
           ))
         ) : (
-          <Text>No forms found for this incident.</Text>
+          <Text>You didn't save any forms.</Text>
         )}
       </ScrollView>
     </View>
   );
 };
 
-export default AllSubmittedForms;
+export default MySavedForms;
+
+const screenWidth = Dimensions.get("window").width;
 
 const styles = StyleSheet.create({
   container: {
@@ -107,5 +102,43 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     alignItems: "center",
     padding: 20,
+  },
+  cardContainer: {
+    marginBottom: 16,
+    alignItems: "center",
+  },
+  card: {
+    backgroundColor: "#fff",
+    borderRadius: 8,
+    overflow: "hidden",
+    shadowColor: "#000",
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    shadowOffset: { width: 0, height: 2 },
+    width: screenWidth * 0.8,
+  },
+  cardBody: {
+    padding: 16,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  cardText: {
+    fontSize: 16,
+    textAlign: "center",
+    fontWeight: "bold",
+  },
+  cardSubtitle: {
+    fontSize: 14,
+    textAlign: "center",
+    color: "#555",
+  },
+  cardFooter: {
+    backgroundColor: "#003021",
+    padding: 16,
+  },
+  boldText: {
+    fontWeight: "bold",
+    color: "white",
+    marginTop: 8,
   },
 });
