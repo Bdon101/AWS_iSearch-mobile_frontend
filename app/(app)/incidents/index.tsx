@@ -23,19 +23,20 @@ interface Incident {
   };
 }
 
-// Main component/page for displaying the list of incidents
+// Main component to display a list of incidents
 export default function Index() {
   const [query, setQuery] = useState("");
   const [incidents, setIncidents] = useState<Incident[]>([]);
   const [loading, setLoading] = useState(true);
   const { session } = useSession();
-  const router = useRouter(); // Hook for navigation
+  const router = useRouter();
 
   const API_ENDPOINT =
     Platform.OS === "android"
       ? process.env.EXPO_PUBLIC_API_URL
       : "http://localhost:8000";
 
+  // Fetch incidents data from API when the component mounts or session changes
   useEffect(() => {
     const fetchIncidents = async () => {
       try {
@@ -44,21 +45,12 @@ export default function Index() {
           method: "GET",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${session}`, // Include the token in the Authorization header
+            Authorization: `Bearer ${session}`,
           },
         });
 
         const data = await response.json();
-
-        if (Array.isArray(data)) {
-          console.log(
-            "Incident IDs:",
-            data.map((incident) => incident.id),
-          );
-          setIncidents(data);
-        } else {
-          console.error("Fetched data is not an array:", data);
-        }
+        setIncidents(data);
       } catch (error) {
         console.error("Error fetching incidents:", error);
       } finally {
@@ -72,11 +64,12 @@ export default function Index() {
   if (loading) {
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#006CF5" />
+        <ActivityIndicator size="large" color="#00462A" />
       </View>
     );
   }
 
+  // Filter incidents based on search query
   const filteredIncidents = Array.isArray(incidents)
     ? incidents.filter(
         (incident) =>
@@ -97,21 +90,20 @@ export default function Index() {
           style={styles.searchInput}
           placeholder="Search by name or case number"
           value={query}
-          onChangeText={setQuery}
+          onChangeText={setQuery} // Update query state on input change
         />
       </View>
       <FlatList
-        data={filteredIncidents}
+        data={filteredIncidents} // Data to render in the list
         renderItem={({ item }) => (
           <IncidentCard
             incident={item}
             onPress={() => {
-              console.log(
-                "Navigating to AllSubmittedForms with incidentId:",
-                item.id,
-              );
-              router.push(`/incidents/${item.id}/allSubmittedForms`);
-            }} // Navigate to AllSubmittedForms with the incident ID
+              router.push({
+                pathname: "/incidents/[incidentId]/(tabs)/allSubmittedForms",
+                params: { incidentId: item.id }, // Pass the incidentId dynamically
+              });
+            }}
           />
         )}
         keyExtractor={(item) => item.id}

@@ -7,6 +7,7 @@ import {
   Dimensions,
 } from "react-native";
 
+// Interface to define the props structure for the Form component
 interface FormProps {
   title: string;
   subtitle: string;
@@ -14,13 +15,15 @@ interface FormProps {
   time: string;
 }
 
+// Form component to display individual form details
 const Form: React.FC<FormProps> = ({ title, subtitle, author, time }) => {
-  const MAX_CHARACTERS_PER_LINE = 30;
-  const lines = [];
-  let currentLine = "";
+  const MAX_CHARACTERS_PER_LINE = 30; // Maximum characters allowed per line in the subtitle
+  const lines = []; // Array to hold lines of the subtitle text
+  let currentLine = ""; // String to build the current line of text
 
-  // Process each word and add it to the current line if it fits
+  // Split the subtitle into words and arrange them into lines
   subtitle.split(" ").forEach((word: string) => {
+    // If adding the word exceeds the max characters per line, push the current line and start a new one
     if (currentLine.length + word.length + 1 <= MAX_CHARACTERS_PER_LINE) {
       currentLine += (currentLine.length > 0 ? " " : "") + word;
     } else {
