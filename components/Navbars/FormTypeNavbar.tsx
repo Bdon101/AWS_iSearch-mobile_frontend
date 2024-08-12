@@ -19,8 +19,7 @@ function CustomTabLabel({ label }: CustomTabLabelProps) {
 
 export default function TabLayout() {
   const screenHeight = Dimensions.get("window").height;
-  const { incidentid } = useLocalSearchParams(); // Get the incident ID from the route params
-  console.log("tabs: ", incidentid);
+  const { incidentId } = useLocalSearchParams(); // Get the incident ID from the route params
 
   return (
     <Tabs
@@ -42,6 +41,7 @@ export default function TabLayout() {
     >
       <Tabs.Screen
         name="allSubmittedForms"
+        initialParams={{ incidentId }} // Pass the incidentId as initial params directly here
         options={{
           title: "All Submitted Forms",
           tabBarIcon: ({ color }) => (
@@ -52,7 +52,7 @@ export default function TabLayout() {
       />
       <Tabs.Screen
         name="mySubmittedForms"
-        initialParams={{ incidentid }} // Pass the incidentId as initial params directly here
+        initialParams={{ incidentId }} // Pass the incidentId as initial params directly here
         options={{
           title: "My Submitted Forms",
           tabBarIcon: ({ color }) => (
@@ -63,7 +63,7 @@ export default function TabLayout() {
       />
       <Tabs.Screen
         name="mySavedForms"
-        initialParams={{ incidentid }} // Pass the incidentId as initial params directly here
+        initialParams={{ incidentId }} // Pass the incidentId as initial params directly here
         options={{
           title: "My Saved Forms",
           tabBarIcon: ({ color }) => (

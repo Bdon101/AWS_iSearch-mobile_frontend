@@ -40,7 +40,6 @@ export default function Index() {
   useEffect(() => {
     const fetchIncidents = async () => {
       try {
-        console.log("Session Token:", session);
         const response = await fetch(`${API_ENDPOINT}/incidents`, {
           method: "GET",
           headers: {
