@@ -1,7 +1,11 @@
 // Post authentication landing page, forwards to incidents
-
-import { Redirect } from "expo-router";
+import { router } from "expo-router";
+import { useEffect } from "react";
 
 export default function Index() {
-  return <Redirect href="/incidents" />;
+  useEffect(() => {
+    router.replace("/incidents/");
+  }, [router]);
+
+  return null;
 }

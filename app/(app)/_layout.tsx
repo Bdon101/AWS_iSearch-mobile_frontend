@@ -1,12 +1,14 @@
-import { Redirect, Stack } from "expo-router";
+import { Redirect } from "expo-router";
 import { Text } from "react-native";
 import { useSession } from "@/components/Auth/SessionProvider";
 
+import TopNavBar from "@/components/Navbars/TopNavbar";
+
 export default function AppLayout() {
-  const { session, isLoading } = useSession();
+  const { session, isSessionLoading } = useSession();
 
   // You can keep the splash screen open, or render a loading screen like we do here.
-  if (isLoading) {
+  if (isSessionLoading) {
     return <Text>Loading...</Text>;
   }
 
@@ -19,5 +21,5 @@ export default function AppLayout() {
   }
 
   // This layout can be deferred because it's not the root layout.
-  return <Stack />;
+  return <TopNavBar />;
 }

@@ -6,6 +6,8 @@ import {
   StyleSheet,
   Dimensions,
 } from "react-native";
+import { router } from "expo-router";
+import { useScreen } from "@/components/Navbars/NavbarProvider";
 
 // Interface for the Incident data structure
 interface Incident {
@@ -24,13 +26,19 @@ interface IncidentCardProps {
 
 // IncidentCard component to display individual incident details
 const IncidentCard: React.FC<IncidentCardProps> = ({ incident }) => {
+  const { updateShowForms } = useScreen();
+
   return (
-    <TouchableOpacity style={styles.cardContainer}>
+    <TouchableOpacity
+      style={styles.cardContainer}
+      onPress={() => {
+        updateShowForms(true);
+        router.push(`/incidents/allSubmittedForms/${incident.id}`);
+      }}
+    >
       <View style={styles.card}>
         <View style={styles.cardBody}>
-          <Text style={styles.cardText}>
-            {incident.data.incidentName}
-          </Text>
+          <Text style={styles.cardText}>{incident.data.incidentName}</Text>
         </View>
         <View style={styles.cardFooter}>
           <Text style={styles.boldText}>Incident Name:</Text>
