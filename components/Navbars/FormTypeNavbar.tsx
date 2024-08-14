@@ -56,7 +56,7 @@ export default function TabLayout() {
         options={{
           title: "My Submitted Forms",
           tabBarIcon: ({ color }) => (
-            <Entypo name="documents" size={24} color="black" />
+            <Entypo name="documents" size={24} color={color} />
           ),
           tabBarLabel: () => <CustomTabLabel label={"My Submitted\nForms"} />,
         }}
