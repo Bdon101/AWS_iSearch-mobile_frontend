@@ -1,5 +1,5 @@
 import React from "react";
-import { Octicons, FontAwesome, Ionicons } from "@expo/vector-icons";
+import { Ionicons, Entypo } from "@expo/vector-icons";
 import { Text, Dimensions } from "react-native";
 import { Tabs, useLocalSearchParams } from "expo-router";
 
@@ -45,7 +45,7 @@ export default function TabLayout() {
         options={{
           title: "All Submitted Forms",
           tabBarIcon: ({ color }) => (
-            <FontAwesome name="paper-plane" size={24} color={color} />
+            <Entypo name="archive" size={24} color={color} />
           ),
           tabBarLabel: () => <CustomTabLabel label={"All Submitted\nForms"} />,
         }}
@@ -56,7 +56,7 @@ export default function TabLayout() {
         options={{
           title: "My Submitted Forms",
           tabBarIcon: ({ color }) => (
-            <Octicons name="person" size={24} color={color} />
+            <Entypo name="documents" size={24} color="black" />
           ),
           tabBarLabel: () => <CustomTabLabel label={"My Submitted\nForms"} />,
         }}
