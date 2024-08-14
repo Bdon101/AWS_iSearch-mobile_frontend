@@ -1,47 +1,75 @@
 import React from "react";
-import { Octicons, FontAwesome, Ionicons, Entypo } from "@expo/vector-icons";
-import { Tabs } from "expo-router";
+import { Ionicons, Entypo } from "@expo/vector-icons";
+import { Text, Dimensions } from "react-native";
+import { Tabs, useLocalSearchParams } from "expo-router";
+
+// Interface to define the props structure for CustomTabLabel component
+interface CustomTabLabelProps {
+  label: string;
+}
+
+// CustomTabLabel component to render tab labels
+function CustomTabLabel({ label }: CustomTabLabelProps) {
+  return (
+    <Text style={{ textAlign: "center", fontSize: 12, color: "#002010" }}>
+      {label}
+    </Text>
+  );
+}
 
 export default function TabLayout() {
+  const screenHeight = Dimensions.get("window").height;
+  const { incidentId } = useLocalSearchParams(); // Get the incident ID from the route params
+
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: "blue",
-        tabBarInactiveTintColor: "#000000",
-        headerShown: false,
+        tabBarActiveTintColor: "#00462A",
+        tabBarInactiveTintColor: "#000",
         tabBarStyle: {
-          backgroundColor: "#B3B2B2",
+          backgroundColor: "#F5F5F5",
+          paddingVertical: 10,
+          height: screenHeight * 0.11, // 11% of the screen height
+          borderTopColor: "#ccc",
         },
         tabBarLabelStyle: {
-          marginBottom: 5,
+          fontSize: 12,
+          textAlign: "center",
+          flexWrap: "wrap",
         },
       }}
     >
       <Tabs.Screen
-        name="allSubmittedForms/[incidentid]"
+        name="allSubmittedForms"
+        initialParams={{ incidentId }} // Pass the incidentId as initial params directly here
         options={{
           title: "All Submitted Forms",
           tabBarIcon: ({ color }) => (
             <Entypo name="archive" size={24} color={color} />
           ),
+          tabBarLabel: () => <CustomTabLabel label={"All Submitted\nForms"} />,
         }}
       />
       <Tabs.Screen
-        name="mySubmittedForms/[incidentid]"
+        name="mySubmittedForms"
+        initialParams={{ incidentId }} // Pass the incidentId as initial params directly here
         options={{
           title: "My Submitted Forms",
           tabBarIcon: ({ color }) => (
             <Entypo name="documents" size={24} color="black" />
           ),
+          tabBarLabel: () => <CustomTabLabel label={"My Submitted\nForms"} />,
         }}
       />
       <Tabs.Screen
-        name="mySavedForms/[incidentid]"
+        name="mySavedForms"
+        initialParams={{ incidentId }} // Pass the incidentId as initial params directly here
         options={{
           title: "My Saved Forms",
           tabBarIcon: ({ color }) => (
             <Ionicons name="save" size={24} color={color} />
           ),
+          tabBarLabel: () => <CustomTabLabel label={"My Saved\nForms"} />,
         }}
       />
     </Tabs>
