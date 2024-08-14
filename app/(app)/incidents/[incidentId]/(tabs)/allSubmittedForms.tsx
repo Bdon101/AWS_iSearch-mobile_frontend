@@ -1,9 +1,16 @@
 import React, { useEffect, useState } from "react";
-import { View, Text, ScrollView, StyleSheet } from "react-native";
+import {
+  View,
+  Text,
+  ScrollView,
+  StyleSheet,
+  ActivityIndicator,
+} from "react-native";
 import { useLocalSearchParams } from "expo-router";
 import { useSession } from "../../../../../components/Auth/SessionProvider";
 import FormCard from "../../../../../components/Forms/FormCard"; // Adjust the path to where FormCard is located
 
+// Interface definition for the structure of form data
 interface FormData {
   id: string;
   key: string;
@@ -15,6 +22,7 @@ interface FormData {
   };
 }
 
+// Component to display all submitted forms for a specific incident
 const AllSubmittedForms: React.FC = () => {
   const { incidentId } = useLocalSearchParams(); // Get the route params
   const { session } = useSession();
@@ -22,16 +30,10 @@ const AllSubmittedForms: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [error] = useState(null);
 
-  console.log("the route id is:", incidentId);
-
+  // Effect to fetch forms data when the component mounts or when incidentId/session changes
   useEffect(() => {
     const fetchForms = async () => {
       try {
-        console.log("Token being used for fetch:", session);
-        console.log(
-          `Fetching URL: ${process.env.EXPO_PUBLIC_API_URL}/incidents/${incidentId}/forms`,
-        );
-
         const response = await fetch(
           `${process.env.EXPO_PUBLIC_API_URL}/incidents/${incidentId}/forms`,
           {
@@ -45,7 +47,7 @@ const AllSubmittedForms: React.FC = () => {
 
         if (!response.ok) {
           if (response.status === 404) {
-            setForms([]);
+            setForms([]); // If no forms are found, set an empty array
           } else {
             throw new Error(
               `Failed to fetch forms with status: ${response.status}`,
@@ -53,7 +55,7 @@ const AllSubmittedForms: React.FC = () => {
           }
         } else {
           const data = await response.json();
-          setForms(data);
+          setForms(data); // Update state with the fetched forms
         }
       } catch (error) {
         console.error("Error fetching forms:", error);
@@ -67,7 +69,11 @@ const AllSubmittedForms: React.FC = () => {
   }, [incidentId, session]);
 
   if (loading) {
-    return <Text>Loading...</Text>;
+    return (
+      <View style={styles.loadingContainer}>
+        <ActivityIndicator size="large" color="#00462A" />
+      </View>
+    );
   }
 
   if (error) {
@@ -82,7 +88,7 @@ const AllSubmittedForms: React.FC = () => {
             <FormCard
               key={form.id}
               title={form.data.key}
-              subtitle={form.data.title} // Adjust based on actual form data
+              subtitle={form.data.title}
               author={form.data.author}
               time={form.data.time}
             />
@@ -106,5 +112,10 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     alignItems: "center",
     padding: 20,
+  },
+  loadingContainer: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
   },
 });

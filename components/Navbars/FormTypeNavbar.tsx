@@ -3,10 +3,12 @@ import { Octicons, FontAwesome, Ionicons } from "@expo/vector-icons";
 import { Text, Dimensions } from "react-native";
 import { Tabs, useLocalSearchParams } from "expo-router";
 
+// Interface to define the props structure for CustomTabLabel component
 interface CustomTabLabelProps {
   label: string;
 }
 
+// CustomTabLabel component to render tab labels
 function CustomTabLabel({ label }: CustomTabLabelProps) {
   return (
     <Text style={{ textAlign: "center", fontSize: 12, color: "#002010" }}>
@@ -17,18 +19,17 @@ function CustomTabLabel({ label }: CustomTabLabelProps) {
 
 export default function TabLayout() {
   const screenHeight = Dimensions.get("window").height;
-  const { incidentid } = useLocalSearchParams(); // Get the incident ID from the route params
-  console.log("tabs: ", incidentid);
+  const { incidentId } = useLocalSearchParams(); // Get the incident ID from the route params
 
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: "#002010",
+        tabBarActiveTintColor: "#00462A",
         tabBarInactiveTintColor: "#000",
         tabBarStyle: {
           backgroundColor: "#F5F5F5",
           paddingVertical: 10,
-          height: screenHeight * 0.11, // 8% of the screen height
+          height: screenHeight * 0.11, // 11% of the screen height
           borderTopColor: "#ccc",
         },
         tabBarLabelStyle: {
@@ -40,6 +41,7 @@ export default function TabLayout() {
     >
       <Tabs.Screen
         name="allSubmittedForms"
+        initialParams={{ incidentId }} // Pass the incidentId as initial params directly here
         options={{
           title: "All Submitted Forms",
           tabBarIcon: ({ color }) => (
@@ -50,7 +52,7 @@ export default function TabLayout() {
       />
       <Tabs.Screen
         name="mySubmittedForms"
-        initialParams={{ incidentid }} // Pass the incidentId as initial params directly here
+        initialParams={{ incidentId }} // Pass the incidentId as initial params directly here
         options={{
           title: "My Submitted Forms",
           tabBarIcon: ({ color }) => (
@@ -61,7 +63,7 @@ export default function TabLayout() {
       />
       <Tabs.Screen
         name="mySavedForms"
-        initialParams={{ incidentid }} // Pass the incidentId as initial params directly here
+        initialParams={{ incidentId }} // Pass the incidentId as initial params directly here
         options={{
           title: "My Saved Forms",
           tabBarIcon: ({ color }) => (
