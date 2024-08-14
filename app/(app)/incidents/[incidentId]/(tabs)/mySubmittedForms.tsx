@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { View, Text, ScrollView, StyleSheet, Dimensions } from "react-native";
 import { useSession } from "../../../../../components/Auth/SessionProvider";
-import Form from "../../../../../components/Forms/Form"; // Adjust the path to where FormCard is located
+import FormCard from "../../../../../components/Forms/FormCard"; // Adjust the path to where FormCard is located
 import { useLocalSearchParams } from "expo-router";
 
 interface FormData {
@@ -74,7 +74,7 @@ const MySubmittedForms: React.FC = () => {
       <ScrollView contentContainerStyle={styles.scrollContainer}>
         {forms.length > 0 ? (
           forms.map((form) => (
-            <Form
+            <FormCard
               key={form.id}
               title={form.data.key}
               subtitle={form.data.title} // Adjust based on actual form data
