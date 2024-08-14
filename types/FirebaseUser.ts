@@ -1,3 +1,4 @@
+// user type for FirebaseUser used in user attribute of useSession
 export type FirebaseUser =
   | {
       apiKey: string;

@@ -14,7 +14,12 @@ interface FormCardProps {
   time: string;
 }
 
-const FormCard: React.FC<FormCardProps> = ({ title, subtitle, author, time }) => {
+const FormCard: React.FC<FormCardProps> = ({
+  title,
+  subtitle,
+  author,
+  time,
+}) => {
   const MAX_CHARACTERS_PER_LINE = 30;
   const lines = [];
   let currentLine = "";

@@ -5,7 +5,7 @@ import { useToast } from "react-native-toast-notifications";
 import { useSession } from "@/components/Auth/SessionProvider";
 import { useScreen } from "@/components/Navbars/NavbarProvider";
 
-import FormHeader from "../Forms/CollapsibleFormList";
+import FormHeader from "@/components/Forms/CollapsibleFormList";
 
 // custom content for the incident navigation drawer
 export function CustomDrawerContent() {

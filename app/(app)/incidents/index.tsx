@@ -7,46 +7,37 @@ import {
   TextInput,
   TouchableOpacity,
   ActivityIndicator,
-  Platform,
 } from "react-native";
-import IncidentCard from "../../../components/Incidents/IncidentCard";
-import { useSession } from "../../../components/Auth/SessionProvider";
+import IncidentCard from "@/components/Incidents/IncidentCard";
+import { addAuthHeader, useSession } from "@/components/Auth/SessionProvider";
 import { useRouter } from "expo-router";
-
-// Interface for the Incident data structure
-interface Incident {
-  id: string;
-  data: {
-    incidentName: string;
-    incidentNumber: string;
-    incidentDate: string;
-  };
-}
+import { Incident } from "@/types/Incident";
 
 // Main component to display a list of incidents
 export default function Index() {
   const [query, setQuery] = useState("");
   const [incidents, setIncidents] = useState<Incident[]>([]);
   const [loading, setLoading] = useState(true);
-  const { session } = useSession();
+  const { session, user } = useSession();
   const router = useRouter();
-
-  const API_ENDPOINT =
-    Platform.OS === "android"
-      ? process.env.EXPO_PUBLIC_API_URL
-      : "http://localhost:8000";
 
   // Fetch incidents data from API when the component mounts or session changes
   useEffect(() => {
     const fetchIncidents = async () => {
       try {
-        const response = await fetch(`${API_ENDPOINT}/incidents`, {
-          method: "GET",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${session}`,
+        const response = await fetch(
+          `${process.env.EXPO_PUBLIC_API_URL}/incidents`,
+          {
+            method: "GET",
+            headers: addAuthHeader(
+              {
+                "Content-Type": "application/json",
+              },
+              session,
+              user?.stsTokenManager.refreshToken, // see the user object in SessionProvider.tsx for more info
+            ),
           },
-        });
+        );
 
         const data = await response.json();
         setIncidents(data);
@@ -58,7 +49,7 @@ export default function Index() {
     };
 
     fetchIncidents();
-  }, [API_ENDPOINT, session]);
+  }, [session, user]);
 
   if (loading) {
     return (

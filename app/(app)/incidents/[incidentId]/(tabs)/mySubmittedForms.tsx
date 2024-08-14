@@ -7,26 +7,15 @@ import {
   Dimensions,
   ActivityIndicator,
 } from "react-native";
-import { useSession } from "../../../../../components/Auth/SessionProvider";
-import FormCard from "../../../../../components/Forms/FormCard"; // Adjust the path to where FormCard is located
+import { addAuthHeader, useSession } from "@/components/Auth/SessionProvider";
+import FormCard from "@/components/Forms/FormCard"; // Adjust the path to where FormCard is located
 import { useLocalSearchParams } from "expo-router";
-
-// Interface definition for the structure of form data
-interface FormData {
-  id: string;
-  key: string;
-  data: {
-    key: string;
-    title: string;
-    author: string;
-    time: string;
-  };
-}
+import { FormData } from "@/types/FormData"; // Import the FormData interface from types/FormData
 
 // Component to display the forms submitted by the user for a specific incident
 const MySubmittedForms: React.FC = () => {
   const { incidentId } = useLocalSearchParams(); // Extract the actual incident ID from params
-  const { session } = useSession();
+  const { session, user } = useSession();
   const [forms, setForms] = useState<FormData[]>([]);
   const [loading, setLoading] = useState(true);
   const [error] = useState(null);
@@ -39,10 +28,13 @@ const MySubmittedForms: React.FC = () => {
           `${process.env.EXPO_PUBLIC_API_URL}/user-submitted/${incidentId}/forms`, // Use the incident ID from params
           {
             method: "GET",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${session}`,
-            },
+            headers: addAuthHeader(
+              {
+                "Content-Type": "application/json",
+              },
+              session,
+              user?.stsTokenManager.refreshToken,
+            ),
           },
         );
 
@@ -50,9 +42,7 @@ const MySubmittedForms: React.FC = () => {
           if (response.status === 404) {
             setForms([]); // If no forms are found, set an empty array
           } else {
-            throw new Error(
-              `Failed to fetch forms with status: ${response.status}`,
-            );
+            // TODO: Handle Revoked token error if it happens because user dependency changed
           }
         } else {
           const data = await response.json();
@@ -67,7 +57,7 @@ const MySubmittedForms: React.FC = () => {
     };
 
     fetchForms();
-  }, [incidentId, session]);
+  }, [incidentId, session, user]);
 
   if (loading) {
     return (
