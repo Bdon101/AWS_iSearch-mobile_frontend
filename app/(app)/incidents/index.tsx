@@ -1,4 +1,3 @@
-// Incident Page. Display all incident cards
 import React, { useEffect, useState } from "react";
 import {
   Text,
@@ -8,70 +7,59 @@ import {
   TextInput,
   TouchableOpacity,
   ActivityIndicator,
-  Platform,
 } from "react-native";
-import IncidentCard from "../../../components/Incidents/IncidentCard";
-import {
-  useSession,
-  addAuthHeader,
-} from "../../../components/Auth/SessionProvider";
+import IncidentCard from "@/components/Incidents/IncidentCard";
+import { addAuthHeader, useSession } from "@/components/Auth/SessionProvider";
+import { useRouter } from "expo-router";
+import { Incident } from "@/types/Incident";
 
-// Interface for the Incident data structure
-interface Incident {
-  id: string;
-  data: {
-    incidentName: string;
-    incidentNumber: string;
-    incidentDate: string;
-  };
-}
-
-// Main component/page for displaying the list of incidents
+// Main component to display a list of incidents
 export default function Index() {
-  const [query, setQuery] = useState(""); // State for search query
-  const [incidents, setIncidents] = useState<Incident[]>([]); // State for incident data
+  const [query, setQuery] = useState("");
+  const [incidents, setIncidents] = useState<Incident[]>([]);
   const [loading, setLoading] = useState(true);
   const { session, user } = useSession();
+  const router = useRouter();
 
-  // Swap the x with your ip address in order to run on andriod sim with local host backend
-  const API_ENDPOINT =
-    Platform.OS === "android"
-      ? process.env.EXPO_PUBLIC_API_URL
-      : "http://localhost:8000";
-
-  // Fetch incidents data from the server
+  // Fetch incidents data from API when the component mounts or session changes
   useEffect(() => {
     const fetchIncidents = async () => {
       try {
-        const response = await fetch(`${API_ENDPOINT}/incidents`, {
-          method: "GET",
-          headers: addAuthHeader(
-            {
-              "Content-Type": "application/json",
-            },
-            session,
+        const response = await fetch(
+          `${process.env.EXPO_PUBLIC_API_URL}/incidents`,
+          {
+            method: "GET",
+            headers: addAuthHeader(
+              {
+                "Content-Type": "application/json",
+              },
+              session,
+              user?.stsTokenManager.refreshToken, // see the user object in SessionProvider.tsx for more info
+            ),
+          },
+        );
 
-            // see User type in backend for more information
-            user?.stsTokenManager.refreshToken,
-          ),
-        });
         const data = await response.json();
-        if (Array.isArray(data)) {
-          setIncidents(data); // Set incident data is response is an array
-        } else {
-          console.error("Fetched data is not an array:", data);
-        }
+        setIncidents(data);
       } catch (error) {
         console.error("Error fetching incidents:", error);
       } finally {
-        setLoading(false); // Sets loading to false after data is fetched
+        setLoading(false);
       }
     };
 
     fetchIncidents();
-  }, []);
+  }, [session, user]);
 
-  // Filter incidents based on search query (name and case number)
+  if (loading) {
+    return (
+      <View style={styles.loadingContainer}>
+        <ActivityIndicator size="large" color="#00462A" />
+      </View>
+    );
+  }
+
+  // Filter incidents based on search query
   const filteredIncidents = Array.isArray(incidents)
     ? incidents.filter(
         (incident) =>
@@ -84,15 +72,6 @@ export default function Index() {
       )
     : [];
 
-  // Show loading indicator while data is being fetched
-  if (loading) {
-    return (
-      <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#006CF5" />
-      </View>
-    );
-  }
-
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Incidents</Text>
@@ -101,12 +80,22 @@ export default function Index() {
           style={styles.searchInput}
           placeholder="Search by name or case number"
           value={query}
-          onChangeText={setQuery}
+          onChangeText={setQuery} // Update query state on input change
         />
       </View>
       <FlatList
-        data={filteredIncidents}
-        renderItem={({ item }) => <IncidentCard incident={item} />}
+        data={filteredIncidents} // Data to render in the list
+        renderItem={({ item }) => (
+          <IncidentCard
+            incident={item}
+            onPress={() => {
+              router.push({
+                pathname: "/incidents/[incidentId]/(tabs)/allSubmittedForms",
+                params: { incidentId: item.id }, // Pass the incidentId dynamically
+              });
+            }}
+          />
+        )}
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.list}
       />
@@ -120,7 +109,6 @@ export default function Index() {
   );
 }
 
-// Styles for the page/components
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -145,7 +133,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   list: {
-    paddingBottom: 80, // Ensure there's enough space for the button
+    paddingBottom: 80,
     alignItems: "center",
   },
   button: {

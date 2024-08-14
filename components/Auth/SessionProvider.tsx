@@ -1,5 +1,5 @@
 import React from "react";
-import { useStorageState } from "../../hooks/storage/useStorageState";
+import { useStorageState } from "@/hooks/storage/useStorageState";
 import { FirebaseUser } from "@/types/FirebaseUser";
 
 const AuthContext = React.createContext<{

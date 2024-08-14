@@ -15,10 +15,12 @@ const TopNavBar = () => {
 
   // if on the main incidents page, make sure form list is toggled off
   useEffect(() => {
-    if (pathName === '/incidents') {
-      updateShowForms(false)
+    if (pathName.includes("incidents/")) {
+      updateShowForms(true);
+    } else {
+      updateShowForms(false);
     }
-  }, [pathName]);
+  }, [pathName, updateShowForms]);
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
@@ -33,7 +35,7 @@ const TopNavBar = () => {
             <Pressable
               onPress={() => {
                 // if already on the incidents page, do nothing; else redirect
-                if (pathName !== '/incidents') {
+                if (pathName !== "/incidents") {
                   router.replace("/incidents");
                 }
               }}
