@@ -8,9 +8,10 @@ import {
   ActivityIndicator,
 } from "react-native";
 import { addAuthHeader, useSession } from "@/components/Auth/SessionProvider";
-import FormCard from "@/components/Forms/FormCard"; // Adjust the path to where FormCard is located
+import FormCard from "@/components/Forms/FormCard";
 import { useLocalSearchParams } from "expo-router";
 import { FormData } from "@/types/FormData";
+import FormSearchBar from "@/components/Forms/FormSearchBar";
 
 // Component to display forms saved by the user for a specific incident
 const MySavedForms: React.FC = () => {
@@ -73,21 +74,7 @@ const MySavedForms: React.FC = () => {
 
   return (
     <View style={styles.container}>
-      <ScrollView contentContainerStyle={styles.scrollContainer}>
-        {forms.length > 0 ? (
-          forms.map((form) => (
-            <FormCard
-              key={form.id}
-              title={form.data.key}
-              subtitle={form.data.title}
-              author={form.data.author}
-              time={form.data.time}
-            />
-          ))
-        ) : (
-          <Text>You didn't save any forms.</Text>
-        )}
-      </ScrollView>
+      <FormSearchBar data={forms} />
     </View>
   );
 };
