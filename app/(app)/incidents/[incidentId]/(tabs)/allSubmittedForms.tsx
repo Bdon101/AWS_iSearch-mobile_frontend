@@ -4,6 +4,7 @@ import { useLocalSearchParams } from "expo-router";
 import { addAuthHeader, useSession } from "@/components/Auth/SessionProvider";
 import FormSearchBar from "@/components/Forms/FormSearchBar";
 
+// Page that display all submitted forms for an incident
 const AllSubmittedForms = () => {
   const { incidentId } = useLocalSearchParams();
   const { session, user } = useSession();
@@ -11,6 +12,7 @@ const AllSubmittedForms = () => {
   const [loading, setLoading] = useState(true);
   const [error] = useState(null);
 
+  // Effect to fetch the user's saved forms when the component mounts or when incidentId/session changes
   useEffect(() => {
     const fetchForms = async () => {
       try {
@@ -32,7 +34,7 @@ const AllSubmittedForms = () => {
           if (response.status === 404) {
             setForms([]); // If no forms are found, set an empty array
           } else {
-            throw new Error(`Failed to fetch forms: ${response.status}`);
+            // TODO: Handle Revoked token error if it happens because user dependency changed
           }
         } else {
           const data = await response.json();

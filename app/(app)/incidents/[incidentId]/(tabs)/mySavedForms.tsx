@@ -5,7 +5,7 @@ import { useLocalSearchParams } from "expo-router";
 import { FormData } from "@/types/FormData";
 import FormSearchBar from "@/components/Forms/FormSearchBar";
 
-// Component to display forms saved by the user for a specific incident
+// Page that display forms saved by the user for a specific incident
 const MySavedForms: React.FC = () => {
   const { incidentId } = useLocalSearchParams(); // Extract the actual incident ID from params
   const { session, user } = useSession();
@@ -61,7 +61,7 @@ const MySavedForms: React.FC = () => {
   }
 
   if (error) {
-    return <Text>{error}</Text>;
+    return <Text>Error: {error}</Text>;
   }
 
   return (
