@@ -5,17 +5,14 @@ import { addAuthHeader, useSession } from "@/components/Auth/SessionProvider";
 import FormSearchBar from "@/components/Forms/FormSearchBar";
 
 const AllSubmittedForms = () => {
-  console.log("AllSubmittedForms rendered");
-
   const { incidentId } = useLocalSearchParams();
   const { session, user } = useSession();
   const [forms, setForms] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error] = useState(null);
 
   useEffect(() => {
     const fetchForms = async () => {
-      console.log("Fetching forms for incidentId:", incidentId);
       try {
         const response = await fetch(
           `${process.env.EXPO_PUBLIC_API_URL}/incidents/${incidentId}/forms`,
@@ -26,29 +23,25 @@ const AllSubmittedForms = () => {
                 "Content-Type": "application/json",
               },
               session,
-              user?.stsTokenManager.refreshToken
+              user?.stsTokenManager.refreshToken,
             ),
-          }
+          },
         );
 
         if (!response.ok) {
           if (response.status === 404) {
-            console.log("No forms found, setting empty array");
             setForms([]); // If no forms are found, set an empty array
           } else {
             throw new Error(`Failed to fetch forms: ${response.status}`);
           }
         } else {
           const data = await response.json();
-          console.log("Fetched data:", data);
           setForms(data); // Update state with the fetched forms
         }
       } catch (error) {
         console.error("Error fetching forms:", error);
-        setError(error.message || "An error occurred");
       } finally {
         setLoading(false);
-        console.log("Loading finished");
       }
     };
 

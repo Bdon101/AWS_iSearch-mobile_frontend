@@ -9,34 +9,36 @@ import {
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import FormCard from "@/components/Forms/FormCard";
+import { FormData } from "@/types/FormData";
 
-const FormSearchBar = ({ data }) => {
-  console.log("FormSearchBar rendered with data:", data);
+// Declare Prop to handle data expecting any type problem
+interface FormSearchBarProps {
+  data: FormData[]; // Expect an array of FormData objects
+}
 
+// Component that search and sort form datas with different options, and display form datas in form cards
+const FormSearchBar: React.FC<FormSearchBarProps> = ({ data }) => {
   const [searchQuery, setSearchQuery] = useState("");
-  const [sortOption, setSortOption] = useState("id");
+  const [sortOption, setSortOption] = useState<keyof FormData["data"]>("key");
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
-  const [filteredForms, setFilteredForms] = useState(data);
+  const [filteredForms, setFilteredForms] = useState<FormData[]>(data);
 
+  // Function to handle both searching and sorting
   const handleSearchAndSort = () => {
-    console.log("handleSearchAndSort triggered");
+    // Filter the forms based on the search query
     const filteredData = data
       .filter((item) => {
-        console.log("Filtering item data:", item.data);
-
         // If `author` is an array, join it into a string
         const author = Array.isArray(item.data.author)
           ? item.data.author.join(" ").toLowerCase()
           : item.data.author
             ? item.data.author.toLowerCase()
-            : "";
+            : ""; // Fallback to empty string if author is not available
 
-        const title = item.data?.title ? item.data.title.toLowerCase() : "";
-        const key = item.data?.key ? item.data.key.toLowerCase() : "";
+        // Convert title and key to lower case and empty string if not available
+        const title = item.data.title ? item.data.title.toLowerCase() : "";
+        const key = item.data.key ? item.data.key.toLowerCase() : "";
 
-        console.log("Processed author, title, key:", author, title, key);
-
-        // Check if any of the fields match the search query
         return (
           author.includes(searchQuery.toLowerCase()) ||
           title.includes(searchQuery.toLowerCase()) ||
@@ -44,32 +46,24 @@ const FormSearchBar = ({ data }) => {
         );
       })
       .sort((a, b) => {
+        // Variables to hold the values that will be compared
         let valueA = "";
         let valueB = "";
 
-        // Handle sorting based on the sort option
-        if (sortOption === "id") {
-          // Sort by the `key` field when `id` is selected
-          valueA = a.data?.key ? a.data.key.toLowerCase() : "";
-          valueB = b.data?.key ? b.data.key.toLowerCase() : "";
+        if (sortOption === "key") {
+          valueA = a.data.key.toLowerCase();
+          valueB = b.data.key.toLowerCase();
         } else {
-          // General case for other fields
+          // Handle sorting by author, title, or time
           valueA = Array.isArray(a.data[sortOption])
             ? a.data[sortOption].join(" ").toLowerCase()
-            : a.data?.[sortOption]
-              ? a.data[sortOption].toLowerCase()
-              : "";
+            : a.data[sortOption]?.toLowerCase() || "";
 
           valueB = Array.isArray(b.data[sortOption])
             ? b.data[sortOption].join(" ").toLowerCase()
-            : b.data?.[sortOption]
-              ? b.data[sortOption].toLowerCase()
-              : "";
+            : b.data[sortOption]?.toLowerCase() || "";
         }
 
-        console.log("Sorting items:", valueA, valueB);
-
-        // Sort in ascending or descending order
         if (sortOrder === "asc") {
           return valueA.localeCompare(valueB);
         } else {
@@ -77,12 +71,12 @@ const FormSearchBar = ({ data }) => {
         }
       });
 
-    console.log("Filtered and sorted data:", filteredData);
+    // Update the state with the filtered and sorted forms
     setFilteredForms(filteredData);
   };
 
+  // useEffect to trigger search and sort when searchQuery, sortOption, sortOrder, or data changes
   useEffect(() => {
-    console.log("Search query, sort option, or sort order changed");
     handleSearchAndSort();
   }, [searchQuery, sortOption, sortOrder, data]);
 
@@ -94,16 +88,14 @@ const FormSearchBar = ({ data }) => {
           placeholder="Search by author, title, or ID..."
           value={searchQuery}
           onChangeText={(text) => {
-            console.log("Search query updated:", text);
-            setSearchQuery(text);
+            setSearchQuery(text); // Update search query state when the user types in the input
           }}
         />
         <TouchableOpacity
           style={styles.sortButton}
           onPress={() => {
             const newOrder = sortOrder === "asc" ? "desc" : "asc";
-            console.log("Sort order updated:", newOrder);
-            setSortOrder(newOrder);
+            setSortOrder(newOrder); // Update the sort order state
           }}
         >
           <Ionicons
@@ -117,16 +109,16 @@ const FormSearchBar = ({ data }) => {
         </TouchableOpacity>
       </View>
       <View style={styles.sortOptions}>
+        <Text style={styles.sortByLabel}>Sort by:</Text>
         <TouchableOpacity
           onPress={() => {
-            console.log("Sort option set to ID");
-            setSortOption("id");
+            setSortOption("key"); // Set sort option to ID
           }}
         >
           <Text
             style={[
               styles.sortOptionText,
-              sortOption === "id" && styles.activeSort,
+              sortOption === "key" && styles.activeSort,
             ]}
           >
             ID
@@ -134,8 +126,7 @@ const FormSearchBar = ({ data }) => {
         </TouchableOpacity>
         <TouchableOpacity
           onPress={() => {
-            console.log("Sort option set to Author");
-            setSortOption("author");
+            setSortOption("author"); // Set sort option to Author
           }}
         >
           <Text
@@ -149,8 +140,7 @@ const FormSearchBar = ({ data }) => {
         </TouchableOpacity>
         <TouchableOpacity
           onPress={() => {
-            console.log("Sort option set to Time");
-            setSortOption("time");
+            setSortOption("time"); // Set sort option to Time
           }}
         >
           <Text
@@ -208,6 +198,10 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     marginLeft: 10,
+  },
+  sortByLabel: {
+    fontSize: 16,
+    fontWeight: "bold",
   },
   sortButtonText: {
     marginLeft: 5,
