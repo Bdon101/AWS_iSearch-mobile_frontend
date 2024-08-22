@@ -140,13 +140,13 @@ const FormSearchBar: React.FC<FormSearchBarProps> = ({ data }) => {
         </TouchableOpacity>
         <TouchableOpacity
           onPress={() => {
-            setSortOption("time"); // Set sort option to Time
+            setSortOption("timestamp"); // Set sort option to Time
           }}
         >
           <Text
             style={[
               styles.sortOptionText,
-              sortOption === "time" && styles.activeSort,
+              sortOption === "timestamp" && styles.activeSort,
             ]}
           >
             Time
@@ -161,7 +161,7 @@ const FormSearchBar: React.FC<FormSearchBarProps> = ({ data }) => {
               title={form.data.key}
               subtitle={form.data.title}
               author={form.data.author}
-              time={form.data.time}
+              time={form.data.timestamp}
             />
           ))
         ) : (
