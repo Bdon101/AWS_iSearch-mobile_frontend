@@ -57,7 +57,7 @@ Helpful Links
 ## Helpful Hints
 
 - Accessing user/session information
-  - All user information is contained in the ```user``` object within the ```useSession``` hook. If your component needs to make a request to the backend, you will need the ```session``` object also from the ```useSession``` hook. If you're curious about the ```useSession``` hook, look into the Expo Authentication link and/or [useContext](https://react.dev/reference/react/useContext)
+  - All user information is contained in the `user` object within the `useSession` hook. If your component needs to make a request to the backend, you will need the `session` object also from the `useSession` hook. If you're curious about the `useSession` hook, look into the Expo Authentication link and/or [useContext](https://react.dev/reference/react/useContext)
 - The Top Navbar
   - For more info on the top navbar, whether to add to it yourself or to learn how it works, look into expo router and [this link](https://docs.expo.dev/router/advanced/drawer/)
 - If you feel something should be added here, or questions about something that isn't here or isn't documented clearly enough, ask the discord
