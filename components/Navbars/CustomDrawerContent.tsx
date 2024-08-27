@@ -44,7 +44,6 @@ export function CustomDrawerContent() {
       style={{ flex: 1, backgroundColor: custColors.standardGreen }}
     >
       
-      
       {/* Combobox comp. */}
       <ComboBox
         searchQuery={searchQuery}
