@@ -1,3 +1,4 @@
+import React, { useState } from "react";
 import { router } from "expo-router";
 import { SafeAreaView, Text, TouchableOpacity, StyleSheet } from "react-native";
 
@@ -6,12 +7,16 @@ import { useSession } from "@/components/Auth/SessionProvider";
 import { useScreen } from "@/components/Navbars/NavbarProvider";
 
 import FormHeader from "@/components/Forms/CollapsibleFormList";
+import ComboBox from "./ComboBox";
 
 // custom content for the incident navigation drawer
 export function CustomDrawerContent() {
   const { signOut, user } = useSession();
   const toast = useToast();
   const { showForms } = useScreen();
+
+  // Manage search query state
+  const [searchQuery, setSearchQuery] = useState("");
 
   // sign out logic
   const handleSubmit = async (type: "signOut") => {
@@ -38,8 +43,16 @@ export function CustomDrawerContent() {
     <SafeAreaView
       style={{ flex: 1, backgroundColor: custColors.standardGreen }}
     >
+      
+      
+      {/* Combobox comp. */}
+      <ComboBox
+        searchQuery={searchQuery}
+        setSearchQuery={setSearchQuery}
+      />
+
       {/* Collapsible Form Drawer Navigator */}
-      {showForms && <FormHeader />}
+      {showForms && <FormHeader searchQuery={searchQuery} />}
 
       {/* sign out button at the bottom of the drawer */}
       <TouchableOpacity
