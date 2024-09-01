@@ -28,9 +28,11 @@ const FormSearchBar: React.FC<FormSearchBarProps> = ({ data }) => {
     // Filter the forms based on the search query
     const filteredData = data
       .filter((item) => {
-        // If `author` is an array, join it into a string
+        // If `author` is an array, compare each author individually
         const author = Array.isArray(item.data.author)
-          ? item.data.author.join(" ").toLowerCase()
+          ? item.data.author.some((auth) =>
+              auth.toLowerCase().includes(searchQuery.toLowerCase()),
+            )
           : item.data.author
             ? item.data.author.toLowerCase()
             : ""; // Fallback to empty string if author is not available
@@ -40,7 +42,7 @@ const FormSearchBar: React.FC<FormSearchBarProps> = ({ data }) => {
         const key = item.data.key ? item.data.key.toLowerCase() : "";
 
         return (
-          author.includes(searchQuery.toLowerCase()) ||
+          author ||
           title.includes(searchQuery.toLowerCase()) ||
           key.includes(searchQuery.toLowerCase())
         );
