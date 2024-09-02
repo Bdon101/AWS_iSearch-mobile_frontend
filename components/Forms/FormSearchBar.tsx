@@ -23,6 +23,20 @@ const FormSearchBar: React.FC<FormSearchBarProps> = ({ data }) => {
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
   const [filteredForms, setFilteredForms] = useState<FormData[]>(data);
 
+  // Helper function to sort authors alphabetically within a list
+  const sortAuthors = (authors: string[]) =>
+    authors.sort((a, b) => a.localeCompare(b));
+
+  // Helper function to compare authors lists
+  const compareAuthors = (authorsA: string[], authorsB: string[]) => {
+    for (let i = 0; i < Math.min(authorsA.length, authorsB.length); i++) {
+      const comparison = authorsA[i].localeCompare(authorsB[i]);
+      if (comparison !== 0) return comparison;
+    }
+    // If all compared authors are the same, shorter list comes first
+    return authorsA.length - authorsB.length;
+  };
+
   // Function to handle both searching and sorting
   const handleSearchAndSort = () => {
     // Filter the forms based on the search query
@@ -48,29 +62,36 @@ const FormSearchBar: React.FC<FormSearchBarProps> = ({ data }) => {
         );
       })
       .sort((a, b) => {
-        // Variables to hold the values that will be compared
-        let valueA = "";
-        let valueB = "";
+        let comparison = 0;
 
+        // Prepare values based on the sort option
         if (sortOption === "key") {
-          valueA = a.data.key.toLowerCase();
-          valueB = b.data.key.toLowerCase();
-        } else {
-          // Handle sorting by author, title, or time
-          valueA = Array.isArray(a.data[sortOption])
-            ? a.data[sortOption].join(" ").toLowerCase()
-            : a.data[sortOption]?.toLowerCase() || "";
+          comparison = a.data.key
+            .toLowerCase()
+            .localeCompare(b.data.key.toLowerCase());
+        } else if (sortOption === "author") {
+          const valueA = Array.isArray(a.data.author)
+            ? sortAuthors(a.data.author)
+            : [a.data.author || ""];
+          const valueB = Array.isArray(b.data.author)
+            ? sortAuthors(b.data.author)
+            : [b.data.author || ""];
 
-          valueB = Array.isArray(b.data[sortOption])
-            ? b.data[sortOption].join(" ").toLowerCase()
-            : b.data[sortOption]?.toLowerCase() || "";
+          // If both have only one author, compare directly
+          if (valueA.length === 1 && valueB.length === 1) {
+            comparison = valueA[0].localeCompare(valueB[0]);
+          } else {
+            // Otherwise, compare the entire sorted lists
+            comparison = compareAuthors(valueA, valueB);
+          }
+        } else if (sortOption === "timestamp") {
+          comparison = (a.data.timestamp || "").localeCompare(
+            b.data.timestamp || "",
+          );
         }
 
-        if (sortOrder === "asc") {
-          return valueA.localeCompare(valueB);
-        } else {
-          return valueB.localeCompare(valueA);
-        }
+        // Adjust for sort order
+        return sortOrder === "asc" ? comparison : -comparison;
       });
 
     // Update the state with the filtered and sorted forms
