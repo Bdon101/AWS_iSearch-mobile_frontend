@@ -1,5 +1,11 @@
 import React from "react";
-import { View, Text, TextInput, Button, StyleSheet } from "react-native";
+import {
+  View,
+  Text,
+  TextInput,
+  StyleSheet,
+  TouchableOpacity,
+} from "react-native";
 
 interface TableFieldProps {
   field: any;
@@ -12,27 +18,31 @@ const TableField: React.FC<TableFieldProps> = ({
   indexList,
   dispatch,
 }) => {
-  let index1 = 0;
-
   const handleAdd = () => {
-    index1++;
+    const newIndex = field.rows.length;
+    const newRowName = `Row${newIndex + 1}`;
+
     dispatch({
       type: "ADD NEW TABLE FIELD",
       indexList: indexList,
-      index: index1,
-      payload: field.type === "checkbox" ? false : "",
+      index: newIndex,
+      payload: "",
       field: field,
     });
-    index1 = 0; //shouldn't ever cause a problem
+
+    // Update field values with a new empty entry
+    dispatch({
+      type: "UPDATE_FIELD_VALUES",
+      fieldName: `dynamic_${newRowName}_Column1`,
+      payload: "",
+    });
   };
 
-  const handleTableChange = (e: any, fieldName: string, index: number) => {
+  const handleTableChange = (text: string, fieldName: string) => {
     dispatch({
       type: "HANDLE DYNAMIC TABLE TEXT",
-      indexList: indexList,
       fieldName: fieldName,
-      index: index,
-      payload: e.target.type === "checkbox" ? e.target.checked : e.target.value,
+      payload: text,
     });
   };
 
@@ -41,7 +51,6 @@ const TableField: React.FC<TableFieldProps> = ({
     row: any,
     column: any,
   ) => {
-    // Implement this function according to your logic
     return `${dynamicTable ? "dynamic_" : ""}${row}_${column.name}`;
   };
 
@@ -64,31 +73,22 @@ const TableField: React.FC<TableFieldProps> = ({
               row,
               column,
             );
-            index1 = rowIndex;
             return (
               <TextInput
-                key={JSON.stringify(column)}
+                key={fieldName}
                 style={styles.input}
-                value={
-                  field.dynamicTable
-                    ? field.values[fieldName][index1]
-                    : field.values[fieldName]
-                }
+                value={field.values[fieldName]}
                 placeholder={column.placeholder}
-                onChangeText={(text) =>
-                  handleTableChange(
-                    { target: { value: text, type: column.type } },
-                    fieldName,
-                    rowIndex,
-                  )
-                }
+                onChangeText={(text) => handleTableChange(text, fieldName)}
               />
             );
           })}
         </View>
       ))}
       {field.dynamicTable && (
-        <Button title="Add" onPress={handleAdd} color="#00563A" />
+        <TouchableOpacity onPress={handleAdd} style={styles.addButton}>
+          <Text style={styles.addButtonText}>Add</Text>
+        </TouchableOpacity>
       )}
     </View>
   );
@@ -97,6 +97,7 @@ const TableField: React.FC<TableFieldProps> = ({
 const styles = StyleSheet.create({
   tableContainer: {
     marginTop: 20,
+    paddingHorizontal: 20, // Added padding to the left and right
   },
   tableHeader: {
     flexDirection: "row",
@@ -107,24 +108,44 @@ const styles = StyleSheet.create({
   tableHeaderText: {
     flex: 1,
     fontWeight: "bold",
+    fontSize: 18,
   },
   columnHeader: {
     flex: 1,
     fontWeight: "bold",
+    textAlign: "center",
+    fontSize: 16,
   },
   tableRow: {
     flexDirection: "row",
-    marginBottom: 10,
+    marginBottom: 15,
+    alignItems: "center",
   },
   rowHeader: {
     flex: 1,
     fontWeight: "bold",
+    fontSize: 16,
   },
   input: {
-    flex: 1,
+    flex: 2,
     borderWidth: 1,
     borderColor: "#000",
     padding: 8,
+    borderRadius: 4, // Adds slight rounding to the input edges
+    backgroundColor: "#f9f9f9", // Light background color to differentiate input
+  },
+  addButton: {
+    marginTop: 20,
+    backgroundColor: "#00563A",
+    paddingVertical: 12,
+    paddingHorizontal: 30,
+    alignItems: "center",
+    borderRadius: 4,
+  },
+  addButtonText: {
+    color: "#fff",
+    fontSize: 16,
+    fontWeight: "bold",
   },
 });
 
