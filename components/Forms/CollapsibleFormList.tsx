@@ -69,7 +69,7 @@ const dropdownGroups: { [key: string]: DropdownItem[] } = {
   ],
 };
 
-const FormHeader: React.FC = () => {
+const FormHeader: React.FC< { searchQuery: string }> = ({ searchQuery }) => {
   // Tracks the open/close state of each dropdown menu
   const [openGroups, setOpenGroups] = useState<{ [key: string]: boolean }>({});
   // Tracks the animation state of the caret icons
@@ -107,57 +107,71 @@ const FormHeader: React.FC = () => {
     });
   };
 
+  // Filter dropdown groups depending on search
+  const filteredGroups = Object.keys(dropdownGroups).reduce((acc, group) => {
+    // Filter items inside dropdown groups depending on search
+    const filteredItems = dropdownGroups[group].filter((item) =>
+      item.title.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+
+    // If the array filteredItems is not empty, then add the group and its items
+    // to acc
+    if (filteredItems.length > 0) {
+      acc[group] = filteredItems;
+    }
+
+    return acc;
+  }, {} as { [key: string]: DropdownItem[] });
+
   return (
     <ScrollView style={styles.outerContainer}>
       <View style={styles.navbar}>
-        <Text style={styles.navbarBrand}>IntelliSAR</Text>
-        <View>
-          {Object.keys(dropdownGroups).map((group, index) => (
-            <View key={index} style={styles.dropdownContainer}>
-              {/* Render a TouchableOpacity for each dropdown menu to provide visual
+        {/* Only render filtered dropdown groups */}
+        {Object.keys(filteredGroups).map((group, index) => (
+          <View key={index} style={styles.dropdownContainer}>
+            {/* Render a TouchableOpacity for each dropdown menu to provide visual
               feedback and to toggle the dropdown menu */}
-              <TouchableOpacity
-                onPress={() => toggleDropdown(group)}
-                style={styles.dropdownTitleContainer}
+            <TouchableOpacity
+              onPress={() => toggleDropdown(group)}
+              style={styles.dropdownTitleContainer}
+            >
+              {/* Rotate the caret symbol if a dropdown menu was toggled */}
+              <Animated.View
+                style={{
+                  transform: [
+                    {
+                      rotate:
+                        rotationAnims[group]?.interpolate({
+                          inputRange: [0, 1],
+                          outputRange: ["0deg", "90deg"],
+                        }) || "0deg",
+                    },
+                  ],
+                }}
               >
-                {/* Rotate the caret symbol if a dropdown menu was toggled */}
-                <Animated.View
-                  style={{
-                    transform: [
-                      {
-                        rotate:
-                          rotationAnims[group]?.interpolate({
-                            inputRange: [0, 1],
-                            outputRange: ["0deg", "90deg"],
-                          }) || "0deg",
-                      },
-                    ],
-                  }}
-                >
-                  <Ionicons name="caret-forward" size={20} color="white" />
-                </Animated.View>
-                <Text style={styles.dropdownTitle}>{group}</Text>
-              </TouchableOpacity>
-              {/* If a dropdown menu was toggled, render its dropdown items */}
-              {openGroups[group] && (
-                <View style={styles.dropdownItems}>
-                  {dropdownGroups[group].map((item, idx) => (
-                    <TouchableOpacity
-                      key={idx}
-                      onPress={() => {
-                        /* Go to the form when clicking the item */
-                      }}
-                    >
-                      <Text key={idx} style={styles.dropdownItem}>
-                        {item.title}
-                      </Text>
-                    </TouchableOpacity>
-                  ))}
-                </View>
-              )}
-            </View>
-          ))}
-        </View>
+                <Ionicons name="caret-forward" size={20} color="white" />
+              </Animated.View>
+              <Text style={styles.dropdownTitle}>{group}</Text>
+            </TouchableOpacity>
+            {/* If a dropdown menu was toggled, render its dropdown items */}
+            {openGroups[group] && (
+              <View style={styles.dropdownItems}>
+                {filteredGroups[group].map((item, idx) => (
+                  <TouchableOpacity
+                    key={idx}
+                    onPress={() => {
+                      /* Go to the form when clicking the item */
+                    }}
+                  >
+                    <Text key={idx} style={styles.dropdownItem}>
+                      {item.title}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            )}
+          </View>
+        ))}
       </View>
     </ScrollView>
   );
