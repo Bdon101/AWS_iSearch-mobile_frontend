@@ -6,6 +6,6 @@ export interface FormData {
     key: string;
     title: string;
     author: string;
-    time: string;
+    timestamp: string;
   };
 }
