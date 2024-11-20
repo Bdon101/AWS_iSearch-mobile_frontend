@@ -3,149 +3,157 @@ import {
   View,
   Text,
   TextInput,
+  Button,
   StyleSheet,
-  TouchableOpacity,
+  Switch,
 } from "react-native";
 
-interface TableFieldProps {
-  field: any;
-  indexList: any[];
-  dispatch: React.Dispatch<any>;
-}
+// Function to generate field names based on whether the table is dynamic
+const combineTableFieldName = (dynamicT, row, col) => {
+  if (dynamicT) {
+    // For dynamic tables, use the column name (lowercased and spaces removed)
+    return col.name.replace(/\s+/g, "").toLowerCase();
+  } else {
+    // For static tables, combine row and column names to create a unique field name
+    return (
+      row[0].toLowerCase() +
+      row.slice(1) +
+      col.name[0].toUpperCase() +
+      col.name.slice(1)
+    ).replace(/\(.*\)|[^a-zA-Z]/g, "");
+  }
+};
 
-const TableField: React.FC<TableFieldProps> = ({
-  field,
-  indexList,
-  dispatch,
-}) => {
+// TableField component definition
+const TableField = ({ field, indexList, dispatch }) => {
+  // Function to handle adding a new row to the table
   const handleAdd = () => {
-    const newIndex = field.rows.length;
-    const newRowName = `Row${newIndex + 1}`;
-
+    // Create an object to hold initial values for the new row
+    const initialValue = {};
+    field.columns.forEach((column) => {
+      // Generate a field name for each column
+      const fieldName = combineTableFieldName(field.dynamicTable, "", column);
+      // Set the initial value based on the column type
+      initialValue[fieldName] = column.type === "checkbox" ? false : "";
+    });
+    // Dispatch an action to add the new row with the initial values
     dispatch({
       type: "ADD NEW TABLE FIELD",
       indexList: indexList,
-      index: newIndex,
-      payload: "",
+      payload: initialValue,
       field: field,
     });
-
-    // Update field values with a new empty entry
-    dispatch({
-      type: "UPDATE_FIELD_VALUES",
-      fieldName: `dynamic_${newRowName}_Column1`,
-      payload: "",
-    });
   };
 
-  const handleTableChange = (text: string, fieldName: string) => {
+  // Function to handle changes in table fields (cells)
+  const handleTableChange = (value, fieldName, index) => {
+    // Dispatch an action to update the value in the field
     dispatch({
       type: "HANDLE DYNAMIC TABLE TEXT",
+      indexList: indexList,
       fieldName: fieldName,
-      payload: text,
+      index: index,
+      payload: value,
     });
-  };
-
-  const combineTableFieldName = (
-    dynamicTable: boolean,
-    row: any,
-    column: any,
-  ) => {
-    return `${dynamicTable ? "dynamic_" : ""}${row}_${column.name}`;
   };
 
   return (
     <View style={styles.tableContainer}>
-      <View style={styles.tableHeader}>
-        <Text style={styles.tableHeaderText}>{field.columnHeading || ""}</Text>
-        {field.columns.map((column: any, colIndex: number) => (
-          <Text style={styles.columnHeader} key={colIndex}>
+      {/* Render table header */}
+      <View style={styles.tableRow}>
+        {field.columnHeading ? (
+          // If there's a column heading, display it
+          <Text style={styles.tableHeader}>{field.columnHeading}</Text>
+        ) : (
+          // Otherwise, render an empty header cell
+          <Text style={styles.tableHeader} />
+        )}
+        {/* Render column names */}
+        {field.columns.map((column, colIndex) => (
+          <Text style={styles.tableHeader} key={colIndex}>
             {column.name}
           </Text>
         ))}
       </View>
-      {field.rows.map((row: any, rowIndex: number) => (
-        <View style={styles.tableRow} key={rowIndex}>
-          <Text style={styles.rowHeader}>{row}</Text>
-          {field.columns.map((column: any, colIndex: number) => {
+
+      {/* Render table rows */}
+      {field.rows.map((row, rowIndex) => (
+        <View key={rowIndex} style={styles.tableRow}>
+          {/* Display the row identifier */}
+          <Text style={styles.tableCell}>{row}</Text>
+          {/* Render cells for each column in the row */}
+          {field.columns.map((column, colIndex) => {
+            // Generate the field name for the cell
             const fieldName = combineTableFieldName(
               field.dynamicTable,
               row,
-              column,
+              column
             );
+            // Get the current value of the cell
+            const value = field.dynamicTable
+              ? field.values[fieldName][rowIndex]
+              : field.values[fieldName];
+
             return (
-              <TextInput
-                key={fieldName}
-                style={styles.input}
-                value={field.values[fieldName]}
-                placeholder={column.placeholder}
-                onChangeText={(text) => handleTableChange(text, fieldName)}
-              />
+              <View key={colIndex} style={styles.tableCell}>
+                {column.type === "checkbox" ? (
+                  // Render a Switch component for checkboxes
+                  <Switch
+                    value={!!value} // Ensure the value is a boolean
+                    onValueChange={(newValue) =>
+                      handleTableChange(newValue, fieldName, rowIndex)
+                    }
+                  />
+                ) : (
+                  // Render a TextInput component for other input types
+                  <TextInput
+                    style={styles.tableInput}
+                    placeholder={column.placeholder}
+                    value={value}
+                    onChangeText={(text) =>
+                      handleTableChange(text, fieldName, rowIndex)
+                    }
+                  />
+                )}
+              </View>
             );
           })}
         </View>
       ))}
+
+      {/* If the table is dynamic, render a button to add new rows */}
       {field.dynamicTable && (
-        <TouchableOpacity onPress={handleAdd} style={styles.addButton}>
-          <Text style={styles.addButtonText}>Add</Text>
-        </TouchableOpacity>
+        <Button title="Add Row" onPress={handleAdd} color="#00563A" />
       )}
     </View>
   );
 };
 
+// Styles for the component
 const styles = StyleSheet.create({
   tableContainer: {
-    marginTop: 20,
-    paddingHorizontal: 20, // Added padding to the left and right
-  },
-  tableHeader: {
-    flexDirection: "row",
-    borderBottomWidth: 1,
-    borderBottomColor: "#000",
-    marginBottom: 10,
-  },
-  tableHeaderText: {
-    flex: 1,
-    fontWeight: "bold",
-    fontSize: 18,
-  },
-  columnHeader: {
-    flex: 1,
-    fontWeight: "bold",
-    textAlign: "center",
-    fontSize: 16,
+    marginBottom: 20,
   },
   tableRow: {
     flexDirection: "row",
-    marginBottom: 15,
     alignItems: "center",
   },
-  rowHeader: {
+  tableHeader: {
+    fontWeight: "bold",
     flex: 1,
-    fontWeight: "bold",
-    fontSize: 16,
+    padding: 10,
   },
-  input: {
-    flex: 2,
-    borderWidth: 1,
-    borderColor: "#000",
-    padding: 8,
-    borderRadius: 4, // Adds slight rounding to the input edges
-    backgroundColor: "#f9f9f9", // Light background color to differentiate input
-  },
-  addButton: {
-    marginTop: 20,
-    backgroundColor: "#00563A",
-    paddingVertical: 12,
-    paddingHorizontal: 30,
+  tableCell: {
+    flex: 1,
+    padding: 5,
     alignItems: "center",
-    borderRadius: 4,
   },
-  addButtonText: {
-    color: "#fff",
-    fontSize: 16,
-    fontWeight: "bold",
+  tableInput: {
+    width: "100%",
+    padding: 8,
+    borderWidth: 1,
+    borderColor: "#ccc",
+    borderRadius: 4,
   },
 });
 
