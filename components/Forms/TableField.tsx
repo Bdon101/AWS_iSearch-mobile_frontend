@@ -1,3 +1,4 @@
+// Import necessary components from React Native
 import React from "react";
 import {
   View,
@@ -8,13 +9,11 @@ import {
   Switch,
 } from "react-native";
 
-// Function to generate field names based on whether the table is dynamic
+// Function to combine table field names for dynamic tables
 const combineTableFieldName = (dynamicT, row, col) => {
   if (dynamicT) {
-    // For dynamic tables, use the column name (lowercased and spaces removed)
-    return col.name.replace(/\s+/g, "").toLowerCase();
+    return col.name.toLowerCase();
   } else {
-    // For static tables, combine row and column names to create a unique field name
     return (
       row[0].toLowerCase() +
       row.slice(1) +
@@ -24,51 +23,46 @@ const combineTableFieldName = (dynamicT, row, col) => {
   }
 };
 
-// TableField component definition
 const TableField = ({ field, indexList, dispatch }) => {
-  // Function to handle adding a new row to the table
+  // Function to handle adding a new table row, this might need to change depending on how row reducer works
   const handleAdd = () => {
-    // Create an object to hold initial values for the new row
-    const initialValue = {};
+    // Create a new row with default values based on column types to replace indexing
+    const newRow = {};
+    // Dynamically determining the index of field
     field.columns.forEach((column) => {
-      // Generate a field name for each column
       const fieldName = combineTableFieldName(field.dynamicTable, "", column);
-      // Set the initial value based on the column type
-      initialValue[fieldName] = column.type === "checkbox" ? false : "";
+      newRow[fieldName] = column.type === "checkbox" ? false : "";
     });
-    // Dispatch an action to add the new row with the initial values
+
+    // Dispatch the action to add a new row
     dispatch({
       type: "ADD NEW TABLE FIELD",
-      indexList: indexList,
-      payload: initialValue,
+      indexList: indexList, // Ensure nested structures are properly handled
+      payload: newRow,
       field: field,
     });
   };
 
-  // Function to handle changes in table fields (cells)
-  const handleTableChange = (value, fieldName, index) => {
-    // Dispatch an action to update the value in the field
+  // Function to handle changes in table fields
+  const handleTableChange = (value, fieldName, rowIndex) => {
     dispatch({
       type: "HANDLE DYNAMIC TABLE TEXT",
-      indexList: indexList,
+      indexList: indexList, // Include indexList for nested structures
       fieldName: fieldName,
-      index: index,
+      index: rowIndex,
       payload: value,
     });
   };
 
   return (
     <View style={styles.tableContainer}>
-      {/* Render table header */}
+      {/* Render table heading */}
       <View style={styles.tableRow}>
         {field.columnHeading ? (
-          // If there's a column heading, display it
           <Text style={styles.tableHeader}>{field.columnHeading}</Text>
         ) : (
-          // Otherwise, render an empty header cell
           <Text style={styles.tableHeader} />
         )}
-        {/* Render column names */}
         {field.columns.map((column, colIndex) => (
           <Text style={styles.tableHeader} key={colIndex}>
             {column.name}
@@ -79,17 +73,13 @@ const TableField = ({ field, indexList, dispatch }) => {
       {/* Render table rows */}
       {field.rows.map((row, rowIndex) => (
         <View key={rowIndex} style={styles.tableRow}>
-          {/* Display the row identifier */}
           <Text style={styles.tableCell}>{row}</Text>
-          {/* Render cells for each column in the row */}
           {field.columns.map((column, colIndex) => {
-            // Generate the field name for the cell
             const fieldName = combineTableFieldName(
               field.dynamicTable,
               row,
               column
             );
-            // Get the current value of the cell
             const value = field.dynamicTable
               ? field.values[fieldName][rowIndex]
               : field.values[fieldName];
@@ -97,15 +87,15 @@ const TableField = ({ field, indexList, dispatch }) => {
             return (
               <View key={colIndex} style={styles.tableCell}>
                 {column.type === "checkbox" ? (
-                  // Render a Switch component for checkboxes
+                  // Render a Switch for checkboxes
                   <Switch
-                    value={!!value} // Ensure the value is a boolean
+                    value={!!value}
                     onValueChange={(newValue) =>
                       handleTableChange(newValue, fieldName, rowIndex)
                     }
                   />
                 ) : (
-                  // Render a TextInput component for other input types
+                  // Render a TextInput for other input types
                   <TextInput
                     style={styles.tableInput}
                     placeholder={column.placeholder}
@@ -121,7 +111,7 @@ const TableField = ({ field, indexList, dispatch }) => {
         </View>
       ))}
 
-      {/* If the table is dynamic, render a button to add new rows */}
+      {/* Button to add a new row if the table is dynamic */}
       {field.dynamicTable && (
         <Button title="Add Row" onPress={handleAdd} color="#00563A" />
       )}
