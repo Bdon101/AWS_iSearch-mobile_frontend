@@ -1,56 +1,56 @@
 import React from "react";
 import {
   View,
+  Text,
   TextInput,
   Button,
-  TouchableOpacity,
-  Text,
   Switch,
+  TouchableOpacity,
   StyleSheet,
 } from "react-native";
 
 const DynamicField = ({ field, indexList, dispatch }) => {
-  // Function to handle adding a new field
+  // Handle adding a new field
   const handleAdd = () => {
-    // Determine the initial value based on the field type
+    // setting const value to check the boolean value of payload
     const initialValue = field.type === "checkbox" ? false : "";
     dispatch({
       type: "ADD NEW FIELD",
-      indexList: indexList,
+      indexList: indexList, // Include indexList for nested structures
       payload: initialValue,
     });
   };
 
-  // Function to handle removing a field
+  // Handle removing a field
   const handleRemove = (index) => {
     dispatch({
       type: "REMOVE FIELD",
-      indexList: indexList,
+      indexList: indexList, // Include indexList for nested structures
       index: index,
     });
   };
 
   return (
-    <View>
-      {/* Render the field label */}
+    <View style={styles.container}>
+      {/* Handling Text and checkbox separately due to react native restriction */}
       <Text style={styles.label}>{field.label}</Text>
       {field.values.map((value, index) => (
         <View key={index} style={styles.dynamicFieldRow}>
+          {/* Render a Switch for checkboxes */}
           {field.type === "checkbox" ? (
-            // Render a Switch component for checkboxes in React Native
             <Switch
               value={!!value}
               onValueChange={(newValue) =>
                 dispatch({
                   type: "HANDLE DYNAMIC TEXT",
-                  indexList: indexList,
+                  indexList: indexList, // Include indexList for nested structures
                   payload: newValue,
                   index: index,
                 })
               }
             />
           ) : (
-            // Render a TextInput component for other input types
+            // Render a TextInput for other input types
             <TextInput
               style={styles.dynamicFieldInput}
               placeholder={field.placeholder}
@@ -58,7 +58,7 @@ const DynamicField = ({ field, indexList, dispatch }) => {
               onChangeText={(text) =>
                 dispatch({
                   type: "HANDLE DYNAMIC TEXT",
-                  indexList: indexList,
+                  indexList: indexList, // Include indexList for nested structures
                   payload: text,
                   index: index,
                 })
@@ -66,7 +66,6 @@ const DynamicField = ({ field, indexList, dispatch }) => {
             />
           )}
           {field.values.length > 1 && (
-            // Render a remove button if there are multiple fields
             <TouchableOpacity
               style={styles.removeButton}
               onPress={() => handleRemove(index)}
@@ -76,14 +75,19 @@ const DynamicField = ({ field, indexList, dispatch }) => {
           )}
         </View>
       ))}
-      {/* Button to add a new field */}
       <Button title="Add Field" onPress={handleAdd} color="#00563A" />
     </View>
   );
 };
 
-// Styles for the component
 const styles = StyleSheet.create({
+  container: {
+    marginBottom: 20,
+  },
+  label: {
+    fontWeight: "bold",
+    marginBottom: 10,
+  },
   dynamicFieldRow: {
     flexDirection: "row",
     alignItems: "center",
@@ -104,10 +108,7 @@ const styles = StyleSheet.create({
   },
   removeButtonText: {
     color: "#fff",
-  },
-  label: {
     fontWeight: "bold",
-    marginBottom: 5,
   },
 });
 
