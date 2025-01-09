@@ -45,6 +45,8 @@ Helpful Links
   - [Introduction](https://reactnative.dev/docs/getting-started)
   - [Security](https://reactnative.dev/docs/security#storing-sensitive-info)
   - [How to Typescript](https://reactnative.dev/docs/typescript)
+- Design Inspiration
+  - [Figma Link](https://www.figma.com/design/tYI7wXyMhkv4IJL1BL29OQ/SAR_MobileSupport_View?node-id=0-1&t=fgi3GLbJTaB9iuZn-1)
 
 ## Things to Consider/Design Principles
 
