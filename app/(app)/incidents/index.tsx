@@ -12,6 +12,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import { Toast } from "react-native-toast-notifications";
 
 // Main component to display a list of incidents
 export default function Index() {
