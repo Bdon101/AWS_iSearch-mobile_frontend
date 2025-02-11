@@ -43,12 +43,8 @@ export function CustomDrawerContent() {
     <SafeAreaView
       style={{ flex: 1, backgroundColor: custColors.standardGreen }}
     >
-      
       {/* Combobox comp. */}
-      <ComboBox
-        searchQuery={searchQuery}
-        setSearchQuery={setSearchQuery}
-      />
+      <ComboBox searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
 
       {/* Collapsible Form Drawer Navigator */}
       {showForms && <FormHeader searchQuery={searchQuery} />}

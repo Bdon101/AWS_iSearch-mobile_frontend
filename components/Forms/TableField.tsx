@@ -78,7 +78,7 @@ const TableField = ({ field, indexList, dispatch }) => {
             const fieldName = combineTableFieldName(
               field.dynamicTable,
               row,
-              column
+              column,
             );
             const value = field.dynamicTable
               ? field.values[fieldName][rowIndex]

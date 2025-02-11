@@ -69,7 +69,7 @@ const dropdownGroups: { [key: string]: DropdownItem[] } = {
   ],
 };
 
-const FormHeader: React.FC< { searchQuery: string }> = ({ searchQuery }) => {
+const FormHeader: React.FC<{ searchQuery: string }> = ({ searchQuery }) => {
   // Tracks the open/close state of each dropdown menu
   const [openGroups, setOpenGroups] = useState<{ [key: string]: boolean }>({});
   // Tracks the animation state of the caret icons
@@ -108,20 +108,23 @@ const FormHeader: React.FC< { searchQuery: string }> = ({ searchQuery }) => {
   };
 
   // Filter dropdown groups depending on search
-  const filteredGroups = Object.keys(dropdownGroups).reduce((acc, group) => {
-    // Filter items inside dropdown groups depending on search
-    const filteredItems = dropdownGroups[group].filter((item) =>
-      item.title.toLowerCase().includes(searchQuery.toLowerCase())
-    );
+  const filteredGroups = Object.keys(dropdownGroups).reduce(
+    (acc, group) => {
+      // Filter items inside dropdown groups depending on search
+      const filteredItems = dropdownGroups[group].filter((item) =>
+        item.title.toLowerCase().includes(searchQuery.toLowerCase()),
+      );
 
-    // If the array filteredItems is not empty, then add the group and its items
-    // to acc
-    if (filteredItems.length > 0) {
-      acc[group] = filteredItems;
-    }
+      // If the array filteredItems is not empty, then add the group and its items
+      // to acc
+      if (filteredItems.length > 0) {
+        acc[group] = filteredItems;
+      }
 
-    return acc;
-  }, {} as { [key: string]: DropdownItem[] });
+      return acc;
+    },
+    {} as { [key: string]: DropdownItem[] },
+  );
 
   return (
     <ScrollView style={styles.outerContainer}>

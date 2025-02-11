@@ -28,6 +28,14 @@ npm run expo start
 - Use the prefix `EXPO_PUBLIC_` for your env variables. Now you can use them directly from your frontend code via `process.env.EXPO_PUBLIC_<varname>` , i.e. within a fetch url
 - In order to find your ip address: on mac run `ipconfig getifaddr en0`, on windows run `ipconfig` in command prompt and look for public ippv4 address, it should start with 192.168
 
+## Submitting Pull Requsts
+
+- Before submitting a pull request, make the files you change compliant with our current prettier configuration.
+
+```bash
+npm run format:write
+```
+
 ## Task Assignment
 
 When you go to select an issue to work on, assign yourself if possible or just drop the issue number in the issue channel on the discord. Create a new branch with the issue number and a brief name if it doesn't already exist for development purposes. If someone is working on the issue as well, you are welcome to pair/group up and work together (encouraged for more complicated issues and just in general).

@@ -10,7 +10,7 @@
     "web": "expo start --web",
     "test": "jest --watchAll",
     "format:check": "prettier --check .",
-    "format:write": "prettier --write .",
+    "format:write": "prettier --write \"**/*.{ts,tsx}\"",
     "lint:check": "eslint .",
     "lint:fix": "eslint --fix ."
   },

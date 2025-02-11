@@ -1,17 +1,17 @@
+import { addAuthHeader, useSession } from "@/components/Auth/SessionProvider";
+import IncidentCard from "@/components/Incidents/IncidentCard";
+import { Incident } from "@/types/Incident";
+import { useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
 import {
-  Text,
-  View,
-  StyleSheet,
+  ActivityIndicator,
   FlatList,
+  StyleSheet,
+  Text,
   TextInput,
   TouchableOpacity,
-  ActivityIndicator,
+  View,
 } from "react-native";
-import IncidentCard from "@/components/Incidents/IncidentCard";
-import { addAuthHeader, useSession } from "@/components/Auth/SessionProvider";
-import { useRouter } from "expo-router";
-import { Incident } from "@/types/Incident";
 
 // Main component to display a list of incidents
 export default function Index() {
@@ -40,6 +40,12 @@ export default function Index() {
         );
 
         const data = await response.json();
+
+        if (!response.ok) {
+          Toast.show(data.error, { type: "danger" });
+          console.log(data.error);
+        }
+
         setIncidents(data);
       } catch (error) {
         console.error("Error fetching incidents:", error);
